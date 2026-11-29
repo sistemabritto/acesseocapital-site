@@ -13,10 +13,12 @@ const questions = [
   {
     key: 'assina_30_11',
     title: 'Se a conta fizer sentido, consegue assinar e pagar a 1ª parcela até 30/11, às 19h?',
+    help: 'É até quando vale a condição da Black da Porto. Qualquer resposta segue para a agenda.',
     options: OPTIONS.assina_30_11,
+    campaign: true,
   },
 ];
-const total = questions.length + 1; // + contato
+const total = questions.length + 1; // perguntas + contato (data-step do contato)
 ---
 <Base
   title="Simule seu crédito | Acesse o Capital"
@@ -31,20 +33,21 @@ const total = questions.length + 1; // + contato
     <form id="simule" novalidate>
       <!-- Passo 0: abertura -->
       <section class="step is-active" data-step="0" aria-labelledby="t0">
-        <p class="eyebrow">Simulação de consórcio</p>
-        <h1 id="t0">Descubra o caminho para o seu crédito</h1>
-        <p class="lead">Responda 6 perguntas rápidas e escolha um horário com a Jéssica para ver a sua simulação.</p>
+        <p class="eyebrow">Acesse o Capital · Simulação de consórcio</p>
+        <h1 id="t0">Monte sua simulação de consórcio com a Jéssica</h1>
+        <p class="lead">Responda <span data-count>{questions.length}</span> perguntas rápidas e escolha um horário para ver a sua simulação.</p>
         <button type="button" class="btn" data-next>Começar a simulação</button>
-        <p class="trust">Leva menos de 1 minuto · suas respostas vão só para a Jéssica</p>
+        <p class="trust">Com Jéssica Souza, consultora de consórcio e crédito Porto · suas respostas vão só para ela</p>
       </section>
 
       {questions.map((q, i) => (
-        <section class="step" data-step={i + 1} aria-labelledby={`t${i + 1}`} hidden>
-          <p class="progress-label">Pergunta {i + 1} de {total}</p>
+        <section class="step" data-step={i + 1} data-campaign={q.campaign ? 'true' : undefined} aria-labelledby={`t${i + 1}`} hidden>
+          <p class="progress-label" data-progress>Pergunta {i + 1} de {questions.length}</p>
           <div class="progress" aria-hidden="true"><span style={`width:${((i + 1) / total) * 100}%`}></span></div>
           {q.options ? (
             <fieldset class="question" data-key={q.key}>
               <legend><h2 id={`t${i + 1}`}>{q.title}</h2></legend>
+              {q.help && <p class="help">{q.help}</p>}
               <div class="options">
                 {q.options.map((opt) => (
                   <label class="option">
@@ -60,7 +63,7 @@ const total = questions.length + 1; // + contato
               <h2 id={`t${i + 1}`}><label for="parcela">{q.title}</label></h2>
               <div class="money">
                 <span aria-hidden="true">R$</span>
-                <input id="parcela" name="parcela" inputmode="numeric" autocomplete="off" placeholder="2.000"
+                <input id="parcela" name="parcela" inputmode="numeric" autocomplete="off" placeholder="Ex.: 2.000"
                   aria-describedby="parcela-help" required />
               </div>
               <p id="parcela-help" class="help">{q.help}</p>
@@ -74,12 +77,12 @@ const total = questions.length + 1; // + contato
 
       <!-- Contato -->
       <section class="step" data-step={total} aria-labelledby="tc" hidden>
-        <p class="progress-label">Pergunta {total} de {total}</p>
+        <p class="progress-label">Último passo</p>
         <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
         <h2 id="tc">Para quem é a simulação?</h2>
         <div class="field">
           <label for="nome">Seu nome</label>
-          <input id="nome" name="nome" autocomplete="name" required />
+          <input id="nome" name="nome" autocomplete="name" autocapitalize="words" required />
           <p class="field-error" role="alert" data-error="nome"></p>
         </div>
         <div class="field">
@@ -89,12 +92,13 @@ const total = questions.length + 1; // + contato
         </div>
         <div class="field">
           <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-help" required />
+          <p id="email-help" class="help">Para receber a confirmação do horário.</p>
           <p class="field-error" role="alert" data-error="email"></p>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="_hp_url">Deixe em branco</label>
-          <input id="_hp_url" name="_hp_url" tabindex="-1" autocomplete="off" />
+          <input id="_hp_url" name="_hp_url" tabindex="-1" autocomplete="one-time-code" />
         </div>
         <p class="form-error" role="alert" id="form-error"></p>
         <button type="submit" class="btn" id="submit">Ver horários com a Jéssica</button>
@@ -106,7 +110,7 @@ const total = questions.length + 1; // + contato
       <section class="step step-wide" data-step={total + 1} aria-labelledby="ta" hidden>
         <h2 id="ta">Escolha o melhor horário</h2>
         <p class="lead">Recebemos suas respostas. Agora marque 30 minutos com a Jéssica para ver a sua simulação.</p>
-        <div id="cal" class="cal" aria-live="polite"><p class="help">Carregando a agenda…</p></div>
+        <div id="cal" class="cal" aria-live="polite"><p class="help" id="cal-status">Carregando a agenda…</p></div>
         <p class="trust">A agenda não abriu? <a href={`https://cal.com/${CAL_LINK}`} target="_blank" rel="noopener">Abra em outra aba</a>.</p>
       </section>
 
@@ -126,7 +130,9 @@ const total = questions.length + 1; // + contato
 <style>
   .wizard { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-5) 20px var(--space-6); }
   .brand { display: flex; justify-content: center; margin-bottom: var(--space-4); }
-  .brand-mark { width: 104px; height: auto; }
+  .brand-mark { width: 104px; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--color-border), 0 12px 32px -12px rgba(0, 0, 0, 0.6); }
+  h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
+  input::placeholder { color: var(--color-text-muted); opacity: 0.75; }
   .step { display: grid; gap: var(--space-4); animation: enter var(--dur) var(--ease); }
   .step[hidden] { display: none; }
   .step-wide { max-width: 100%; }
@@ -177,20 +183,38 @@ const total = questions.length + 1; // + contato
   @media (min-width: 768px) {
     .wizard { padding-top: var(--space-7); }
     .brand-mark { width: 128px; }
-    .step-wide { width: min(56rem, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%); }
-    .step-wide:has(iframe) { animation: none; }
+    .step-wide { width: min(56rem, calc(100vw - 40px)); margin-left: 50%; translate: -50% 0; }
   }
 </style>
 
 <script>
-  import { validateLead, summary, normalizePhoneBR } from '../lib/lead.mjs';
+  import { validateLead, summary, normalizePhoneBR, campaignOpen, parseReais } from '../lib/lead.mjs';
 
   const form = document.getElementById('simule') as HTMLFormElement;
   const main = document.querySelector('main.wizard') as HTMLElement;
-  const steps = Array.from(form.querySelectorAll<HTMLElement>('.step'));
-  const questionCount = steps.filter((s) => /^\d+$/.test(s.dataset.step ?? '') ).length - 2; // sem abertura e agenda
-  const contactStep = questionCount; // índice do passo de contato
+  const allSteps = Array.from(form.querySelectorAll<HTMLElement>('.step'));
+  const stepEl = (key: string) => allSteps.find((s) => s.dataset.step === key)!;
+
+  // Depois de 30/11 às 19h a pergunta da campanha sai do caminho.
+  const campaignStep = allSteps.find((s) => s.dataset.campaign === 'true');
+  if (campaignStep && !campaignOpen()) campaignStep.remove();
+
+  // Caminho: abertura, perguntas, contato, agenda.
+  const path = allSteps.filter((s) => s.isConnected && /^\d+$/.test(s.dataset.step ?? '')).map((s) => s.dataset.step!);
+  const questionKeys = path.slice(1, -2);
+  const contactIndex = path.length - 2;
+  const agendaIndex = path.length - 1;
   let current = 0;
+  let busy = false;
+
+  // Numeração e contagem conforme o caminho real.
+  questionKeys.forEach((key, i) => {
+    const label = stepEl(key).querySelector<HTMLElement>('[data-progress]');
+    if (label) label.textContent = `Pergunta ${i + 1} de ${questionKeys.length}`;
+    const bar = stepEl(key).querySelector<HTMLElement>('.progress span');
+    if (bar) bar.style.width = `${((i + 1) / (questionKeys.length + 1)) * 100}%`;
+  });
+  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => (el.textContent = String(questionKeys.length)));
 
   const origem = (() => {
     const params = new URLSearchParams(location.search);
@@ -200,18 +224,29 @@ const total = questions.length + 1; // + contato
     return parts.join('&').slice(0, 300);
   })();
 
-  function show(index: number | 'done', focus = true) {
-    steps.forEach((s) => (s.hidden = s.dataset.step !== String(index)));
+  function render(index: number | 'done', focus = true) {
+    const key = index === 'done' ? 'done' : path[index];
+    allSteps.forEach((s) => (s.hidden = s.dataset.step !== key));
     if (index !== 'done') current = index;
-    const active = steps.find((s) => !s.hidden);
-    if (focus && active) {
-      const heading = active.querySelector<HTMLElement>('h1, h2');
-      heading?.setAttribute('tabindex', '-1');
-      heading?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
-    if (index !== 'done') history.replaceState({ step: index }, '', location.pathname + location.search);
+    if (!focus) return;
+    const heading = stepEl(key)?.querySelector<HTMLElement>('h1, h2');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
+
+  // Cada passo vira uma entrada no histórico: o "voltar" do celular volta uma pergunta.
+  function go(index: number) {
+    if (busy || index === current) return;
+    render(index);
+    history.pushState({ step: index }, '', location.pathname + location.search);
+  }
+  window.addEventListener('popstate', (event) => {
+    if (busy) return history.pushState({ step: current }, '', location.pathname + location.search);
+    const step = typeof event.state?.step === 'number' ? event.state.step : 0;
+    // Não volta para a agenda pelo histórico sem ter enviado.
+    render(Math.min(step, contactIndex));
+  });
 
   function setError(key: string, message = '') {
     const el = form.querySelector<HTMLElement>(`[data-error="${key}"]`);
@@ -220,60 +255,61 @@ const total = questions.length + 1; // + contato
   }
 
   function values(): Record<string, string> {
-    const data = new FormData(form);
     const out: Record<string, string> = { origem };
-    data.forEach((v, k) => (out[k] = String(v)));
+    new FormData(form).forEach((v, k) => (out[k] = String(v)));
     return out;
   }
 
-  function stepKeys(index: number): string[] {
-    const step = steps.find((s) => s.dataset.step === String(index));
-    if (!step) return [];
-    if (index === contactStep) return ['nome', 'whatsapp', 'email'];
-    const q = step.querySelector<HTMLElement>('[data-key]');
+  function keysOf(index: number): string[] {
+    if (index === contactIndex) return ['nome', 'whatsapp', 'email'];
+    const q = stepEl(path[index])?.querySelector<HTMLElement>('[data-key]');
     return q?.dataset.key ? [q.dataset.key] : [];
   }
 
   function validStep(index: number): boolean {
-    const keys = stepKeys(index);
+    const keys = keysOf(index);
     if (!keys.length) return true;
     const result = validateLead(values());
-    let ok = true;
-    for (const key of keys) {
-      const message = result.ok ? '' : (result.errors[key] ?? '');
-      setError(key, message);
-      if (message) ok = false;
-    }
-    if (!ok) form.querySelector<HTMLElement>(`[name="${keys.find((k) => !result.ok && result.errors[k])}"]`)?.focus();
-    return ok;
+    const errors: Record<string, string> = result.ok ? {} : result.errors;
+    keys.forEach((k) => setError(k, errors[k] ?? ''));
+    const first = keys.find((k) => errors[k]);
+    if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    return !first;
   }
 
   form.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
-    if (target.closest('[data-next]') && validStep(current)) show(current + 1);
-    if (target.closest('[data-back]')) show(Math.max(0, current - 1));
-  });
+    if (target.closest('[data-next]') && validStep(current)) go(current + 1);
+    if (target.closest('[data-back]')) history.back();
 
-  // Tocar numa opção já avança (uma pergunta por tela).
-  form.addEventListener('change', (event) => {
-    const input = event.target as HTMLInputElement;
-    if (input.type !== 'radio') return;
-    setError(input.name);
-    window.setTimeout(() => show(current + 1), 180);
-  });
-
-  // Enter no campo de parcela avança em vez de enviar o formulário.
-  form.addEventListener('keydown', (event) => {
-    const input = event.target as HTMLInputElement;
-    if (event.key === 'Enter' && input.id === 'parcela') {
-      event.preventDefault();
-      if (validStep(current)) show(current + 1);
+    // Tocar numa opção (mesmo a já marcada, ao voltar) avança uma vez só.
+    const radio = target.closest<HTMLInputElement>('input[type="radio"]');
+    if (radio) {
+      setError(radio.name);
+      const from = current;
+      window.setTimeout(() => { if (current === from) go(from + 1); }, 180);
     }
   });
 
+  // Teclado: Enter/Espaço numa opção avança; setas só mudam a marcação.
+  form.addEventListener('keydown', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (event.key === 'Enter' && input.type === 'radio' && input.checked) {
+      event.preventDefault();
+      go(current + 1);
+    }
+    if (event.key === 'Enter' && input.id === 'parcela') {
+      event.preventDefault();
+      if (validStep(current)) go(current + 1);
+    }
+  });
+
+  // Parcela: aceita "2.500,50" colado; mostra só reais inteiros.
   const parcela = document.getElementById('parcela') as HTMLInputElement;
   parcela.addEventListener('input', () => {
-    const digits = parcela.value.replace(/\D/g, '').slice(0, 7);
+    const parsed = parseReais(parcela.value);
+    const whole = Number.isFinite(parsed) ? String(parsed) : parcela.value.split(',')[0].replace(/\D/g, '');
+    const digits = whole.slice(0, 7);
     parcela.value = digits ? Number(digits).toLocaleString('pt-BR') : '';
   });
 
@@ -287,87 +323,113 @@ const total = questions.length + 1; // + contato
 
   const submit = document.getElementById('submit') as HTMLButtonElement;
   const formError = document.getElementById('form-error') as HTMLElement;
+  let sentData: Record<string, string> | null = null;
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (busy) return;
     formError.textContent = '';
-    if (!validStep(contactStep)) return;
+    if (!validStep(contactIndex)) return;
     const raw = values();
     const result = validateLead(raw);
     if (!result.ok) {
-      // Alguma resposta anterior ficou inválida: volta para ela.
+      // Uma resposta anterior ficou inválida: volta para ela.
       const first = Object.keys(result.errors)[0];
-      const back = steps.findIndex((s) => s.querySelector(`[data-key="${first}"]`));
-      if (back > 0) { show(back); setError(first, result.errors[first]); }
+      const back = path.findIndex((key) => stepEl(key)?.querySelector(`[data-key="${first}"]`));
+      if (back > 0) { go(back); setError(first, result.errors[first]); }
       return;
     }
 
+    busy = true;
     submit.disabled = true;
+    form.querySelectorAll<HTMLButtonElement>('[data-back]').forEach((b) => (b.disabled = true));
     submit.textContent = 'Enviando…';
     try {
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...raw, _hp_url: raw._hp_url ?? '' }),
+        body: JSON.stringify(raw),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.ok) {
         if (body.errors) Object.entries(body.errors as Record<string, string>).forEach(([k, m]) => setError(k, m));
-        throw new Error(body.error || 'Não conseguimos registrar agora. Tente de novo.');
+        throw new Error(body.error || 'Confira os campos destacados.');
       }
-      show(contactStep + 1);
+      sentData = result.data;
+      busy = false;
+      go(agendaIndex);
       openCalendar(result.data);
     } catch (error) {
-      formError.textContent = (error as Error).message;
+      formError.textContent = (error as Error).message || 'Não conseguimos registrar agora. Tente de novo.';
     } finally {
+      busy = false;
       submit.disabled = false;
+      form.querySelectorAll<HTMLButtonElement>('[data-back]').forEach((b) => (b.disabled = false));
       submit.textContent = 'Ver horários com a Jéssica';
     }
   });
 
   function openCalendar(data: Record<string, string>) {
     const calLink = main.dataset.calLink!;
+    const status = document.getElementById('cal-status');
     const w = window as any;
-    // Loader oficial do embed do Cal.com, carregado só neste passo.
-    (function (C: any, A: string, L: string) {
-      const p = (a: any, ar: any) => a.q.push(ar);
-      const d = C.document;
-      C.Cal = C.Cal || function () {
-        const cal = C.Cal; const ar = arguments;
-        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
-        if (ar[0] === L) {
-          const api: any = function () { p(api, arguments); };
-          const namespace = ar[1]; api.q = api.q || [];
-          if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
-          else p(cal, ar);
-          return;
-        }
-        p(cal, ar);
-      };
-    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    try {
+      // Loader oficial do embed do Cal.com, carregado só neste passo.
+      (function (C: any, A: string, L: string) {
+        const p = (a: any, ar: any) => a.q.push(ar);
+        const d = C.document;
+        C.Cal = C.Cal || function () {
+          const cal = C.Cal; const ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {}; cal.q = cal.q || [];
+            const script = d.head.appendChild(d.createElement('script'));
+            script.src = A;
+            script.onerror = () => { if (status) status.textContent = 'A agenda não carregou aqui. Use o link abaixo para marcar.'; };
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            const api: any = function () { p(api, arguments); };
+            const namespace = ar[1]; api.q = api.q || [];
+            if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
+            else p(cal, ar);
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
 
-    const el = document.getElementById('cal')!;
-    el.innerHTML = '';
-    w.Cal('init', 'simulacao', { origin: 'https://app.cal.com' });
-    w.Cal.ns.simulacao('inline', {
-      elementOrSelector: '#cal',
-      calLink,
-      config: {
-        layout: 'month_view',
-        name: data.nome,
-        email: data.email,
-        attendeePhoneNumber: data.whatsapp,
-        notes: summary(data),
-      },
-    });
-    w.Cal.ns.simulacao('ui', {
-      theme: 'dark',
-      cssVarsPerTheme: { dark: { 'cal-brand': '#E3B25C', 'cal-brand-emphasis': '#ECC278', 'cal-brand-text': '#0A1730' } },
-      hideEventTypeDetails: false,
-      layout: 'month_view',
-    });
-    w.Cal.ns.simulacao('on', { action: 'bookingSuccessful', callback: () => show('done') });
+      if (!w.Cal.ns?.simulacao) {
+        w.Cal('init', 'simulacao', { origin: 'https://app.cal.com' });
+        w.Cal.ns.simulacao('ui', {
+          theme: 'dark',
+          cssVarsPerTheme: {
+            dark: {
+              'cal-brand': '#E3B25C', 'cal-brand-emphasis': '#ECC278', 'cal-brand-text': '#0A1730',
+              'cal-bg': '#0A1F42', 'cal-bg-emphasis': '#0F2A55', 'cal-bg-subtle': '#0F2A55', 'cal-bg-muted': '#0A1F42',
+              'cal-border': '#5B7DB3', 'cal-border-subtle': '#22406F',
+              'cal-text': '#F4EEE2', 'cal-text-emphasis': '#F4EEE2', 'cal-text-subtle': '#B9C3D6', 'cal-text-muted': '#B9C3D6',
+            },
+          },
+          hideEventTypeDetails: false,
+          layout: 'month_view',
+        });
+        w.Cal.ns.simulacao('on', { action: 'bookingSuccessful', callback: () => render('done') });
+      }
+      w.Cal.ns.simulacao('inline', {
+        elementOrSelector: '#cal',
+        calLink,
+        config: { layout: 'month_view', name: data.nome, email: data.email, attendeePhoneNumber: data.whatsapp, notes: summary(data) },
+      });
+      // Se em 12 s a agenda não aparecer, avisa e deixa o link direto.
+      window.setTimeout(() => {
+        if (!document.querySelector('#cal iframe') && status) status.textContent = 'A agenda está demorando. Use o link abaixo para marcar.';
+      }, 12_000);
+    } catch {
+      if (status) status.textContent = 'A agenda não carregou aqui. Use o link abaixo para marcar.';
+    }
   }
 
-  show(0, false);
+  history.replaceState({ step: 0 }, '', location.pathname + location.search);
+  render(0, false);
+  void sentData;
 </script>
