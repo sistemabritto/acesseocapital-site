@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - name: Testes
         run: npm test
-      - run: npm i -g vercel@latest
+      - run: npm i -g vercel@68.0.0
       - name: Preview (PR do próprio repositório)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |

@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { OPTIONS } from '../lib/lead.mjs';
-
-const CAL_LINK = 'jessica-souza-pqfrny/simulacao';
+import { CAL_LINK } from '../lib/cal';
 
 const questions = [
   { key: 'objetivo', title: 'O que você quer conquistar?', options: OPTIONS.objetivo },
@@ -109,16 +108,11 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
       <!-- Agenda -->
       <section class="step step-wide" data-step={total + 1} aria-labelledby="ta" hidden>
         <h2 id="ta">Escolha o melhor horário</h2>
-        <p class="lead">Recebemos suas respostas. Agora marque 30 minutos com a Jéssica para ver a sua simulação.</p>
+        <p class="lead">Recebemos suas respostas. Agora marque uma conversa rápida de 15 minutos com a Jéssica para ver a sua simulação.</p>
         <div id="cal" class="cal" aria-live="polite"><p class="help" id="cal-status">Carregando a agenda…</p></div>
         <p class="trust">A agenda não abriu? <a href={`https://cal.com/${CAL_LINK}`} target="_blank" rel="noopener">Abra em outra aba</a>.</p>
       </section>
 
-      <!-- Agendado -->
-      <section class="step" data-step="done" aria-labelledby="td" hidden>
-        <h2 id="td">Horário marcado</h2>
-        <p class="lead">A confirmação chega no seu e-mail. A Jéssica vai falar com você pelo WhatsApp antes da conversa.</p>
-      </section>
     </form>
 
     <noscript>
@@ -189,6 +183,7 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
 
 <script>
   import { validateLead, summary, normalizePhoneBR, campaignOpen, parseReais } from '../lib/lead.mjs';
+  import { openCalendar } from '../lib/cal';
 
   const form = document.getElementById('simule') as HTMLFormElement;
   const main = document.querySelector('main.wizard') as HTMLElement;
@@ -224,10 +219,10 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
     return parts.join('&').slice(0, 300);
   })();
 
-  function render(index: number | 'done', focus = true) {
-    const key = index === 'done' ? 'done' : path[index];
+  function render(index: number, focus = true) {
+    const key = path[index];
     allSteps.forEach((s) => (s.hidden = s.dataset.step !== key));
-    if (index !== 'done') current = index;
+    current = index;
     if (!focus) return;
     const heading = stepEl(key)?.querySelector<HTMLElement>('h1, h2');
     heading?.setAttribute('tabindex', '-1');
@@ -323,7 +318,6 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
 
   const submit = document.getElementById('submit') as HTMLButtonElement;
   const formError = document.getElementById('form-error') as HTMLElement;
-  let sentData: Record<string, string> | null = null;
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -355,10 +349,11 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
         if (body.errors) Object.entries(body.errors as Record<string, string>).forEach(([k, m]) => setError(k, m));
         throw new Error(body.error || 'Confira os campos destacados.');
       }
-      sentData = result.data;
       busy = false;
       go(agendaIndex);
-      openCalendar(result.data);
+      openCalendar('#cal', document.getElementById('cal-status'), {
+        name: result.data.nome, email: result.data.email, attendeePhoneNumber: result.data.whatsapp, notes: summary(result.data),
+      });
     } catch (error) {
       formError.textContent = (error as Error).message || 'Não conseguimos registrar agora. Tente de novo.';
     } finally {
@@ -369,67 +364,6 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
     }
   });
 
-  function openCalendar(data: Record<string, string>) {
-    const calLink = main.dataset.calLink!;
-    const status = document.getElementById('cal-status');
-    const w = window as any;
-    try {
-      // Loader oficial do embed do Cal.com, carregado só neste passo.
-      (function (C: any, A: string, L: string) {
-        const p = (a: any, ar: any) => a.q.push(ar);
-        const d = C.document;
-        C.Cal = C.Cal || function () {
-          const cal = C.Cal; const ar = arguments;
-          if (!cal.loaded) {
-            cal.ns = {}; cal.q = cal.q || [];
-            const script = d.head.appendChild(d.createElement('script'));
-            script.src = A;
-            script.onerror = () => { if (status) status.textContent = 'A agenda não carregou aqui. Use o link abaixo para marcar.'; };
-            cal.loaded = true;
-          }
-          if (ar[0] === L) {
-            const api: any = function () { p(api, arguments); };
-            const namespace = ar[1]; api.q = api.q || [];
-            if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
-            else p(cal, ar);
-            return;
-          }
-          p(cal, ar);
-        };
-      })(window, 'https://app.cal.com/embed/embed.js', 'init');
-
-      if (!w.Cal.ns?.simulacao) {
-        w.Cal('init', 'simulacao', { origin: 'https://app.cal.com' });
-        w.Cal.ns.simulacao('ui', {
-          theme: 'dark',
-          cssVarsPerTheme: {
-            dark: {
-              'cal-brand': '#E3B25C', 'cal-brand-emphasis': '#ECC278', 'cal-brand-text': '#0A1730',
-              'cal-bg': '#0A1F42', 'cal-bg-emphasis': '#0F2A55', 'cal-bg-subtle': '#0F2A55', 'cal-bg-muted': '#0A1F42',
-              'cal-border': '#5B7DB3', 'cal-border-subtle': '#22406F',
-              'cal-text': '#F4EEE2', 'cal-text-emphasis': '#F4EEE2', 'cal-text-subtle': '#B9C3D6', 'cal-text-muted': '#B9C3D6',
-            },
-          },
-          hideEventTypeDetails: false,
-          layout: 'month_view',
-        });
-        w.Cal.ns.simulacao('on', { action: 'bookingSuccessful', callback: () => render('done') });
-      }
-      w.Cal.ns.simulacao('inline', {
-        elementOrSelector: '#cal',
-        calLink,
-        config: { layout: 'month_view', name: data.nome, email: data.email, attendeePhoneNumber: data.whatsapp, notes: summary(data) },
-      });
-      // Se em 12 s a agenda não aparecer, avisa e deixa o link direto.
-      window.setTimeout(() => {
-        if (!document.querySelector('#cal iframe') && status) status.textContent = 'A agenda está demorando. Use o link abaixo para marcar.';
-      }, 12_000);
-    } catch {
-      if (status) status.textContent = 'A agenda não carregou aqui. Use o link abaixo para marcar.';
-    }
-  }
-
   history.replaceState({ step: 0 }, '', location.pathname + location.search);
   render(0, false);
-  void sentData;
 </script>

@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+
+const WHATSAPP_COMERCIAL = '5511925958379';
+const INSTAGRAM_JESSICA = 'https://www.instagram.com/jessica_daporto/';
+const INSTAGRAM_MARCA = 'https://www.instagram.com/acesseocapital/';
+const defaultMessage = 'Oi, Jéssica! Acabei de agendar minha simulação de consórcio pelo site. Consegue me atender agora pelo WhatsApp pra eu já adiantar?';
+---
+<Base
+  title="Conversa marcada | Acesse o Capital"
+  description="Sua conversa com a Jéssica está marcada."
+  path="/obrigado"
+  noindex
+>
+  <main id="conteudo" class="page" data-whatsapp={WHATSAPP_COMERCIAL}>
+    <header class="brand">
+      <img src="/marca.webp" width="280" height="240" alt="Acesse o Capital" class="brand-mark" fetchpriority="high" />
+    </header>
+
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+    </div>
+    <h1 id="titulo">Pronto, sua conversa está marcada!</h1>
+    <p class="lead" id="quando">A confirmação, com o link da chamada, chegou no seu e-mail.</p>
+
+    <section class="card" aria-labelledby="t-fila">
+      <p class="eyebrow">Quer adiantar?</p>
+      <h2 id="t-fila">Fale agora com a Jéssica no WhatsApp</h2>
+      <p>Mande uma mensagem e ela já começa a olhar o seu caso antes da conversa. Se tiver um horário livre no plantão, ela pode até te atender antes.</p>
+      <a class="btn" id="whatsapp" href={`https://wa.me/${WHATSAPP_COMERCIAL}?text=${encodeURIComponent(defaultMessage)}`} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Falar agora no WhatsApp
+      </a>
+      <p class="trust">Abre o WhatsApp com a mensagem pronta. É só enviar.</p>
+    </section>
+
+    <section class="tips" aria-labelledby="t-dicas">
+      <h2 id="t-dicas">Para aproveitar bem os 15 minutos</h2>
+      <ul>
+        <li>Tenha em mente o valor de crédito e a parcela que cabem no seu mês.</li>
+        <li>Se pensa em dar lance, veja quanto tem disponível. Se for usar FGTS, confira o saldo no app do FGTS.</li>
+        <li>No horário marcado, entre pelo link do e-mail de confirmação.</li>
+      </ul>
+    </section>
+
+    <nav class="links" aria-label="Mais da Jéssica">
+      <a href={INSTAGRAM_JESSICA} target="_blank" rel="noopener">Siga a Jéssica no Instagram (@jessica_daporto)</a>
+      <a href={INSTAGRAM_MARCA} target="_blank" rel="noopener">Acompanhe a @acesseocapital</a>
+      <a href="/simule">Voltar para o site</a>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .page { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-5) 20px var(--space-6); display: grid; gap: var(--space-5); text-align: center; }
+  .brand { display: flex; justify-content: center; }
+  .brand-mark { width: 88px; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--color-border), 0 12px 32px -12px rgba(0, 0, 0, 0.6); }
+  .check { justify-self: center; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-gold-soft); color: var(--color-gold); border: 1px solid var(--color-gold); }
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+  .lead { color: var(--color-text-muted); }
+  .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .card { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius); background: var(--color-bg-raised); border: 1px solid var(--color-border); text-align: left; }
+  .card p:not(.eyebrow):not(.trust) { color: var(--color-text-muted); }
+  .tips { display: grid; gap: var(--space-3); text-align: left; }
+  .tips h2 { font-size: var(--text-lg); }
+  .tips ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); color: var(--color-text-muted); }
+  .links { display: grid; gap: var(--space-2); }
+  .links a { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; }
+</style>
+
+<script>
+  // Personaliza com o nome e o horário vindos da agenda.
+  const params = new URLSearchParams(location.search);
+  const nome = (params.get('nome') ?? '').replace(/[^\p{L}\s'-]/gu, '').slice(0, 40).trim();
+  const quandoIso = params.get('quando');
+  const quando = quandoIso && !Number.isNaN(Date.parse(quandoIso)) ? new Date(quandoIso) : null;
+  const fmt = quando
+    ? quando.toLocaleString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+    : '';
+
+  if (nome) document.getElementById('titulo')!.textContent = `Pronto, ${nome}! Sua conversa está marcada.`;
+  if (fmt) document.getElementById('quando')!.textContent = `Te espero ${fmt}. A confirmação, com o link da chamada, chegou no seu e-mail.`;
+
+  const main = document.querySelector('main') as HTMLElement;
+  const parts = ['Oi, Jéssica!'];
+  if (nome) parts.push(`Aqui é ${nome}.`);
+  parts.push(fmt ? `Acabei de agendar minha simulação de consórcio para ${fmt}.` : 'Acabei de agendar minha simulação de consórcio pelo site.');
+  parts.push('Consegue me atender agora pelo WhatsApp pra eu já adiantar?');
+  (document.getElementById('whatsapp') as HTMLAnchorElement).href =
+    `https://wa.me/${main.dataset.whatsapp}?text=${encodeURIComponent(parts.join(' '))}`;
+</script>
