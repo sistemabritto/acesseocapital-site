@@ -1,0 +1,373 @@
+---
+import Base from '../layouts/Base.astro';
+import { OPTIONS } from '../lib/lead.mjs';
+
+const CAL_LINK = 'jessica-souza-pqfrny/simulacao';
+
+const questions = [
+  { key: 'objetivo', title: 'O que você quer conquistar?', options: OPTIONS.objetivo },
+  { key: 'valor_credito', title: 'Qual valor de crédito?', options: OPTIONS.valor_credito },
+  { key: 'parcela', title: 'Qual parcela cabe no seu mês?', help: 'Digite só números, em reais.' },
+  { key: 'lance', title: 'Pretende dar lance?', options: OPTIONS.lance },
+  { key: 'prazo', title: 'Quando pretende usar o crédito?', options: OPTIONS.prazo },
+  {
+    key: 'assina_30_11',
+    title: 'Se a conta fizer sentido, consegue assinar e pagar a 1ª parcela até 30/11, às 19h?',
+    options: OPTIONS.assina_30_11,
+  },
+];
+const total = questions.length + 1; // + contato
+---
+<Base
+  title="Simule seu crédito | Acesse o Capital"
+  description="Responda 6 perguntas rápidas e escolha um horário com a Jéssica para montar sua simulação de consórcio."
+  path="/simule"
+>
+  <main id="conteudo" class="wizard" data-cal-link={CAL_LINK}>
+    <header class="brand">
+      <img src="/marca.webp" width="280" height="240" alt="Acesse o Capital" class="brand-mark" fetchpriority="high" />
+    </header>
+
+    <form id="simule" novalidate>
+      <!-- Passo 0: abertura -->
+      <section class="step is-active" data-step="0" aria-labelledby="t0">
+        <p class="eyebrow">Simulação de consórcio</p>
+        <h1 id="t0">Descubra o caminho para o seu crédito</h1>
+        <p class="lead">Responda 6 perguntas rápidas e escolha um horário com a Jéssica para ver a sua simulação.</p>
+        <button type="button" class="btn" data-next>Começar a simulação</button>
+        <p class="trust">Leva menos de 1 minuto · suas respostas vão só para a Jéssica</p>
+      </section>
+
+      {questions.map((q, i) => (
+        <section class="step" data-step={i + 1} aria-labelledby={`t${i + 1}`} hidden>
+          <p class="progress-label">Pergunta {i + 1} de {total}</p>
+          <div class="progress" aria-hidden="true"><span style={`width:${((i + 1) / total) * 100}%`}></span></div>
+          {q.options ? (
+            <fieldset class="question" data-key={q.key}>
+              <legend><h2 id={`t${i + 1}`}>{q.title}</h2></legend>
+              <div class="options">
+                {q.options.map((opt) => (
+                  <label class="option">
+                    <input type="radio" name={q.key} value={opt} required />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" role="alert" data-error={q.key}></p>
+            </fieldset>
+          ) : (
+            <div class="question" data-key={q.key}>
+              <h2 id={`t${i + 1}`}><label for="parcela">{q.title}</label></h2>
+              <div class="money">
+                <span aria-hidden="true">R$</span>
+                <input id="parcela" name="parcela" inputmode="numeric" autocomplete="off" placeholder="2.000"
+                  aria-describedby="parcela-help" required />
+              </div>
+              <p id="parcela-help" class="help">{q.help}</p>
+              <p class="field-error" role="alert" data-error="parcela"></p>
+              <button type="button" class="btn" data-next>Continuar</button>
+            </div>
+          )}
+          <button type="button" class="btn btn-ghost back" data-back>Voltar</button>
+        </section>
+      ))}
+
+      <!-- Contato -->
+      <section class="step" data-step={total} aria-labelledby="tc" hidden>
+        <p class="progress-label">Pergunta {total} de {total}</p>
+        <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
+        <h2 id="tc">Para quem é a simulação?</h2>
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" autocomplete="name" required />
+          <p class="field-error" role="alert" data-error="nome"></p>
+        </div>
+        <div class="field">
+          <label for="whatsapp">WhatsApp com DDD</label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(71) 99999-9999" required />
+          <p class="field-error" role="alert" data-error="whatsapp"></p>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
+          <p class="field-error" role="alert" data-error="email"></p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="_hp_url">Deixe em branco</label>
+          <input id="_hp_url" name="_hp_url" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="form-error" role="alert" id="form-error"></p>
+        <button type="submit" class="btn" id="submit">Ver horários com a Jéssica</button>
+        <p class="trust">Ao continuar, você concorda com a <a href="/privacidade">política de privacidade</a>.</p>
+        <button type="button" class="btn btn-ghost back" data-back>Voltar</button>
+      </section>
+
+      <!-- Agenda -->
+      <section class="step step-wide" data-step={total + 1} aria-labelledby="ta" hidden>
+        <h2 id="ta">Escolha o melhor horário</h2>
+        <p class="lead">Recebemos suas respostas. Agora marque 30 minutos com a Jéssica para ver a sua simulação.</p>
+        <div id="cal" class="cal" aria-live="polite"><p class="help">Carregando a agenda…</p></div>
+        <p class="trust">A agenda não abriu? <a href={`https://cal.com/${CAL_LINK}`} target="_blank" rel="noopener">Abra em outra aba</a>.</p>
+      </section>
+
+      <!-- Agendado -->
+      <section class="step" data-step="done" aria-labelledby="td" hidden>
+        <h2 id="td">Horário marcado</h2>
+        <p class="lead">A confirmação chega no seu e-mail. A Jéssica vai falar com você pelo WhatsApp antes da conversa.</p>
+      </section>
+    </form>
+
+    <noscript>
+      <p class="lead">Para simular, ative o JavaScript ou <a href={`https://cal.com/${CAL_LINK}`}>marque direto na agenda da Jéssica</a>.</p>
+    </noscript>
+  </main>
+</Base>
+
+<style>
+  .wizard { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-5) 20px var(--space-6); }
+  .brand { display: flex; justify-content: center; margin-bottom: var(--space-4); }
+  .brand-mark { width: 104px; height: auto; }
+  .step { display: grid; gap: var(--space-4); animation: enter var(--dur) var(--ease); }
+  .step[hidden] { display: none; }
+  .step-wide { max-width: 100%; }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+  h1 { font-size: var(--text-2xl); text-align: center; }
+  h2 { font-size: var(--text-xl); }
+  .lead { color: var(--color-text-muted); }
+  [data-step="0"] .lead { text-align: center; }
+  .progress-label { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .progress { height: 4px; background: var(--color-border); border-radius: 99px; overflow: hidden; margin-top: calc(var(--space-2) * -1); }
+  .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-gold-strong), var(--color-gold)); transition: width var(--dur) var(--ease); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-4); }
+  legend { padding: 0; }
+  .question { display: grid; gap: var(--space-4); }
+  .options { display: grid; gap: var(--space-3); }
+  .option {
+    position: relative; display: flex; align-items: center; min-height: var(--tap);
+    padding: 14px var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+    background: var(--color-surface); cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .option:hover { border-color: var(--color-gold); }
+  .option:active { transform: scale(0.99); }
+  .option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .option:has(input:checked) { border-color: var(--color-gold); background: var(--color-gold-soft); }
+  .option:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .option span { font-weight: 600; }
+  .field { display: grid; gap: var(--space-2); }
+  label { font-weight: 600; }
+  input:not([type='radio']) {
+    width: 100%; min-height: var(--tap); padding: 12px 14px;
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+    background: var(--color-bg-raised); color: var(--color-text); font: inherit;
+  }
+  input:not([type='radio']):focus { border-color: var(--color-gold); }
+  input[aria-invalid='true'] { border-color: var(--color-error); }
+  .money { display: flex; align-items: center; gap: var(--space-2); }
+  .money span { font-weight: 700; color: var(--color-gold); font-size: var(--text-lg); }
+  .money input { font-size: var(--text-lg); font-weight: 700; }
+  .help { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .field-error, .form-error { color: var(--color-error); font-size: var(--text-sm); min-height: 0; }
+  .field-error:empty, .form-error:empty { display: none; }
+  .back { justify-self: center; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cal { min-height: 520px; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--color-bg-raised); border: 1px solid var(--color-border); display: grid; place-items: center; }
+  .cal:has(iframe) { display: block; }
+  @media (min-width: 768px) {
+    .wizard { padding-top: var(--space-7); }
+    .brand-mark { width: 128px; }
+    .step-wide { width: min(56rem, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%); }
+    .step-wide:has(iframe) { animation: none; }
+  }
+</style>
+
+<script>
+  import { validateLead, summary, normalizePhoneBR } from '../lib/lead.mjs';
+
+  const form = document.getElementById('simule') as HTMLFormElement;
+  const main = document.querySelector('main.wizard') as HTMLElement;
+  const steps = Array.from(form.querySelectorAll<HTMLElement>('.step'));
+  const questionCount = steps.filter((s) => /^\d+$/.test(s.dataset.step ?? '') ).length - 2; // sem abertura e agenda
+  const contactStep = questionCount; // índice do passo de contato
+  let current = 0;
+
+  const origem = (() => {
+    const params = new URLSearchParams(location.search);
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+    const parts = keys.filter((k) => params.get(k)).map((k) => `${k}=${params.get(k)}`);
+    if (document.referrer && !document.referrer.includes(location.host)) parts.push(`ref=${document.referrer}`);
+    return parts.join('&').slice(0, 300);
+  })();
+
+  function show(index: number | 'done', focus = true) {
+    steps.forEach((s) => (s.hidden = s.dataset.step !== String(index)));
+    if (index !== 'done') current = index;
+    const active = steps.find((s) => !s.hidden);
+    if (focus && active) {
+      const heading = active.querySelector<HTMLElement>('h1, h2');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    if (index !== 'done') history.replaceState({ step: index }, '', location.pathname + location.search);
+  }
+
+  function setError(key: string, message = '') {
+    const el = form.querySelector<HTMLElement>(`[data-error="${key}"]`);
+    if (el) el.textContent = message;
+    form.querySelector(`[name="${key}"]`)?.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  function values(): Record<string, string> {
+    const data = new FormData(form);
+    const out: Record<string, string> = { origem };
+    data.forEach((v, k) => (out[k] = String(v)));
+    return out;
+  }
+
+  function stepKeys(index: number): string[] {
+    const step = steps.find((s) => s.dataset.step === String(index));
+    if (!step) return [];
+    if (index === contactStep) return ['nome', 'whatsapp', 'email'];
+    const q = step.querySelector<HTMLElement>('[data-key]');
+    return q?.dataset.key ? [q.dataset.key] : [];
+  }
+
+  function validStep(index: number): boolean {
+    const keys = stepKeys(index);
+    if (!keys.length) return true;
+    const result = validateLead(values());
+    let ok = true;
+    for (const key of keys) {
+      const message = result.ok ? '' : (result.errors[key] ?? '');
+      setError(key, message);
+      if (message) ok = false;
+    }
+    if (!ok) form.querySelector<HTMLElement>(`[name="${keys.find((k) => !result.ok && result.errors[k])}"]`)?.focus();
+    return ok;
+  }
+
+  form.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('[data-next]') && validStep(current)) show(current + 1);
+    if (target.closest('[data-back]')) show(Math.max(0, current - 1));
+  });
+
+  // Tocar numa opção já avança (uma pergunta por tela).
+  form.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.type !== 'radio') return;
+    setError(input.name);
+    window.setTimeout(() => show(current + 1), 180);
+  });
+
+  // Enter no campo de parcela avança em vez de enviar o formulário.
+  form.addEventListener('keydown', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (event.key === 'Enter' && input.id === 'parcela') {
+      event.preventDefault();
+      if (validStep(current)) show(current + 1);
+    }
+  });
+
+  const parcela = document.getElementById('parcela') as HTMLInputElement;
+  parcela.addEventListener('input', () => {
+    const digits = parcela.value.replace(/\D/g, '').slice(0, 7);
+    parcela.value = digits ? Number(digits).toLocaleString('pt-BR') : '';
+  });
+
+  const whatsapp = document.getElementById('whatsapp') as HTMLInputElement;
+  whatsapp.addEventListener('blur', () => {
+    const e164 = normalizePhoneBR(whatsapp.value);
+    if (!e164) return;
+    const d = e164.slice(3);
+    whatsapp.value = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+  });
+
+  const submit = document.getElementById('submit') as HTMLButtonElement;
+  const formError = document.getElementById('form-error') as HTMLElement;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    formError.textContent = '';
+    if (!validStep(contactStep)) return;
+    const raw = values();
+    const result = validateLead(raw);
+    if (!result.ok) {
+      // Alguma resposta anterior ficou inválida: volta para ela.
+      const first = Object.keys(result.errors)[0];
+      const back = steps.findIndex((s) => s.querySelector(`[data-key="${first}"]`));
+      if (back > 0) { show(back); setError(first, result.errors[first]); }
+      return;
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...raw, _hp_url: raw._hp_url ?? '' }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || !body.ok) {
+        if (body.errors) Object.entries(body.errors as Record<string, string>).forEach(([k, m]) => setError(k, m));
+        throw new Error(body.error || 'Não conseguimos registrar agora. Tente de novo.');
+      }
+      show(contactStep + 1);
+      openCalendar(result.data);
+    } catch (error) {
+      formError.textContent = (error as Error).message;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Ver horários com a Jéssica';
+    }
+  });
+
+  function openCalendar(data: Record<string, string>) {
+    const calLink = main.dataset.calLink!;
+    const w = window as any;
+    // Loader oficial do embed do Cal.com, carregado só neste passo.
+    (function (C: any, A: string, L: string) {
+      const p = (a: any, ar: any) => a.q.push(ar);
+      const d = C.document;
+      C.Cal = C.Cal || function () {
+        const cal = C.Cal; const ar = arguments;
+        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+        if (ar[0] === L) {
+          const api: any = function () { p(api, arguments); };
+          const namespace = ar[1]; api.q = api.q || [];
+          if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
+          else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+    const el = document.getElementById('cal')!;
+    el.innerHTML = '';
+    w.Cal('init', 'simulacao', { origin: 'https://app.cal.com' });
+    w.Cal.ns.simulacao('inline', {
+      elementOrSelector: '#cal',
+      calLink,
+      config: {
+        layout: 'month_view',
+        name: data.nome,
+        email: data.email,
+        attendeePhoneNumber: data.whatsapp,
+        notes: summary(data),
+      },
+    });
+    w.Cal.ns.simulacao('ui', {
+      theme: 'dark',
+      cssVarsPerTheme: { dark: { 'cal-brand': '#E3B25C', 'cal-brand-emphasis': '#ECC278', 'cal-brand-text': '#0A1730' } },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    });
+    w.Cal.ns.simulacao('on', { action: 'bookingSuccessful', callback: () => show('done') });
+  }
+
+  show(0, false);
+</script>

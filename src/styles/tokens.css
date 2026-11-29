@@ -1,0 +1,54 @@
+/* Design system Acesse o Capital — fonte da verdade em design-system/MASTER.md.
+   Cores tiradas do logo (marinho #01122C, dourado #C07830 → #E0B060).
+   Contrastes medidos: texto #F4EEE2 sobre fundo 16,9:1; dourado claro sobre fundo 9,4:1;
+   botão (#0A1730 sobre #E3B25C) 9,0:1. */
+:root {
+  /* Cor */
+  --color-bg: #01122c;
+  --color-bg-raised: #0a1f42;
+  --color-surface: #0f2a55;
+  --color-border: #22406f;
+  --color-border-strong: #3a5a8c;
+  --color-text: #f4eee2;
+  --color-text-muted: #b9c3d6;
+  --color-gold: #e3b25c;
+  --color-gold-strong: #c07830;
+  --color-gold-soft: rgba(227, 178, 92, 0.14);
+  --color-on-gold: #0a1730;
+  --color-error: #ff9a8a;
+  --color-success: #7fd8a6;
+  --color-focus: #f6d38f;
+
+  /* Tipografia (sem fonte externa) */
+  --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, ui-serif, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.125rem;  /* 18px — evita zoom no iOS */
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.6rem, 1.2rem + 2vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.4rem + 3vw, 3rem);
+  --leading: 1.55;
+
+  /* Espaço e forma */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --tap: 52px;            /* alvo de toque mínimo 44px; usamos 52 */
+  --content: 34rem;
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}
