@@ -1,0 +1,83 @@
+---
+// Agenda compacta para celular: dias em abas, horários em grade e confirmação em um toque.
+// needContact: pede nome, WhatsApp e e-mail (no /agendar). No /simule eles vêm do formulário.
+import { CAL_PAGE_URL } from '../lib/cal';
+
+interface Props { needContact?: boolean }
+const { needContact = false } = Astro.props;
+---
+<div class="booking" data-booking data-need-contact={needContact ? 'true' : 'false'}>
+  <p class="b-status" data-status role="status">Carregando horários…</p>
+
+  <div class="days" data-days role="tablist" aria-label="Dias disponíveis" hidden></div>
+  <div class="slots" data-slots role="radiogroup" aria-label="Horários disponíveis" hidden></div>
+
+  {needContact && (
+    <div class="contact" data-contact hidden>
+      <div class="field">
+        <label for="b-nome">Seu nome</label>
+        <input id="b-nome" name="nome" autocomplete="name" autocapitalize="words" required />
+        <p class="field-error" data-error="nome" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="b-whatsapp">WhatsApp com DDD</label>
+        <input id="b-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(71) 99999-9999" required />
+        <p class="field-error" data-error="whatsapp" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="b-email">E-mail</label>
+        <input id="b-email" name="email" type="email" inputmode="email" autocomplete="email" required />
+        <p class="help">Para receber a confirmação e o link do Google Meet.</p>
+        <p class="field-error" data-error="email" role="alert"></p>
+      </div>
+    </div>
+  )}
+
+  <p class="field-error" data-error="form" role="alert"></p>
+  <button type="button" class="btn" data-confirm hidden disabled>Escolha um horário</button>
+  <p class="trust">Conversa de 15 minutos pelo Google Meet · <a href={CAL_PAGE_URL} target="_blank" rel="noopener">abrir a agenda em outra aba</a></p>
+</div>
+
+<style>
+  .booking { display: grid; gap: var(--space-4); width: 100%; }
+  .b-status { color: var(--color-text-muted); font-size: var(--text-sm); text-align: center; }
+  .b-status:empty { display: none; }
+  .days {
+    display: flex; gap: var(--space-2); overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .days::-webkit-scrollbar { display: none; }
+  .days[hidden], .slots[hidden], .contact[hidden] { display: none; }
+  :global(.day) {
+    flex: 0 0 auto; scroll-snap-align: start; display: grid; justify-items: center; gap: 2px;
+    min-width: 76px; min-height: 64px; padding: 8px 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);
+    font: inherit; cursor: pointer; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  }
+  :global(.day small) { font-size: 0.8125rem; color: var(--color-text-muted); text-transform: capitalize; }
+  :global(.day strong) { font-size: var(--text-base); }
+  :global(.day[aria-selected='true']) { border-color: var(--color-gold); background: var(--color-gold-soft); }
+  :global(.day[aria-selected='true'] small) { color: var(--color-gold); }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  :global(.slot) {
+    min-height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-raised); color: var(--color-text); font: 600 var(--text-base)/1 var(--font-body);
+    cursor: pointer; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  :global(.slot:hover) { border-color: var(--color-gold); }
+  :global(.slot:active) { transform: scale(0.98); }
+  :global(.slot[aria-checked='true']) { background: var(--color-gold); color: var(--color-on-gold); border-color: var(--color-gold); }
+  .contact { display: grid; gap: var(--space-4); }
+  .field { display: grid; gap: var(--space-2); }
+  label { font-weight: 600; }
+  input {
+    width: 100%; min-height: var(--tap); padding: 12px 14px; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm); background: var(--color-bg-raised); color: var(--color-text); font: inherit;
+  }
+  input:focus { border-color: var(--color-gold); }
+  input[aria-invalid='true'] { border-color: var(--color-error); }
+  .help { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .field-error { color: var(--color-error); font-size: var(--text-sm); }
+  .field-error:empty { display: none; }
+  @media (min-width: 560px) { .slots { grid-template-columns: repeat(5, 1fr); } }
+</style>

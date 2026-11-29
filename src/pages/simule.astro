@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { OPTIONS } from '../lib/lead.mjs';
-import { CAL_LINK } from '../lib/cal';
+import Booking from '../components/Booking.astro';
 
 const questions = [
   { key: 'objetivo', title: 'O que você quer conquistar?', options: OPTIONS.objetivo },
@@ -24,19 +24,31 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
   description="Responda 6 perguntas rápidas e escolha um horário com a Jéssica para montar sua simulação de consórcio."
   path="/simule"
 >
-  <main id="conteudo" class="wizard" data-cal-link={CAL_LINK}>
+  <main id="conteudo" class="wizard">
     <header class="brand">
-      <img src="/marca.webp" width="280" height="240" alt="Acesse o Capital" class="brand-mark" fetchpriority="high" />
+      <img src="/marca.webp" width="280" height="235" alt="Acesse o Capital" class="brand-mark" />
     </header>
+
+    <!-- Quem acompanha a simulação (aparece nas perguntas) -->
+    <div class="guide" aria-hidden="true">
+      <img src="/jessica-avatar.webp" width="240" height="240" alt="" loading="lazy" />
+      <span><strong>Jéssica Souza</strong> · consultora Porto</span>
+    </div>
 
     <form id="simule" novalidate>
       <!-- Passo 0: abertura -->
-      <section class="step is-active" data-step="0" aria-labelledby="t0">
-        <p class="eyebrow">Acesse o Capital · Simulação de consórcio</p>
-        <h1 id="t0">Monte sua simulação de consórcio com a Jéssica</h1>
-        <p class="lead">Responda <span data-count>{questions.length}</span> perguntas rápidas e escolha um horário para ver a sua simulação.</p>
-        <button type="button" class="btn" data-next>Começar a simulação</button>
-        <p class="trust">Com Jéssica Souza, consultora de consórcio e crédito Porto · suas respostas vão só para ela</p>
+      <section class="step intro is-active" data-step="0" aria-labelledby="t0">
+        <figure class="portrait">
+          <img src="/jessica-souza.webp" width="640" height="575" alt="Jéssica Souza, consultora de consórcio e crédito Porto" fetchpriority="high" />
+          <figcaption><strong>Jéssica Souza</strong><span>Consultora de consórcio e crédito Porto</span></figcaption>
+        </figure>
+        <div class="intro-copy">
+          <p class="eyebrow">Simulação de consórcio</p>
+          <h1 id="t0">Monte sua simulação de consórcio com a Jéssica</h1>
+          <p class="lead">Responda <span data-count>{questions.length}</span> perguntas rápidas e escolha um horário para ver a sua simulação.</p>
+          <button type="button" class="btn" data-next>Começar a simulação</button>
+          <p class="trust">Leva menos de 1 minuto · suas respostas vão só para ela</p>
+        </div>
       </section>
 
       {questions.map((q, i) => (
@@ -109,14 +121,13 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
       <section class="step step-wide" data-step={total + 1} aria-labelledby="ta" hidden>
         <h2 id="ta">Escolha o melhor horário</h2>
         <p class="lead">Recebemos suas respostas. Agora marque uma conversa rápida de 15 minutos com a Jéssica para ver a sua simulação.</p>
-        <div id="cal" class="cal" aria-live="polite"><p class="help" id="cal-status">Carregando a agenda…</p></div>
-        <p class="trust">A agenda não abriu? <a href={`https://cal.com/${CAL_LINK}`} target="_blank" rel="noopener">Abra em outra aba</a>.</p>
+        <Booking />
       </section>
 
     </form>
 
     <noscript>
-      <p class="lead">Para simular, ative o JavaScript ou <a href={`https://cal.com/${CAL_LINK}`}>marque direto na agenda da Jéssica</a>.</p>
+      <p class="lead">Para simular, ative o JavaScript ou <a href="/agendar">marque direto na agenda da Jéssica</a>.</p>
     </noscript>
   </main>
 </Base>
@@ -124,7 +135,32 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
 <style>
   .wizard { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-5) 20px var(--space-6); }
   .brand { display: flex; justify-content: center; margin-bottom: var(--space-4); }
-  .brand-mark { width: 104px; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--color-border), 0 12px 32px -12px rgba(0, 0, 0, 0.6); }
+  .brand-mark { width: 64px; height: auto; filter: drop-shadow(0 6px 18px rgba(227, 178, 92, 0.25)); }
+
+  /* Retrato da Jéssica na abertura: arco dourado atrás do recorte sem fundo */
+  .intro { gap: var(--space-5); }
+  .portrait { margin: 0; position: relative; justify-self: center; width: min(100%, 240px); }
+  .portrait::before {
+    content: ''; position: absolute; inset: 12% 6% 0; border-radius: 999px 999px 28px 28px;
+    background: radial-gradient(120% 90% at 50% 20%, rgba(227, 178, 92, 0.35), rgba(192, 120, 48, 0.12) 55%, transparent 75%), var(--color-bg-raised);
+    border: 1px solid rgba(227, 178, 92, 0.35);
+  }
+  .portrait img { position: relative; width: 100%; height: auto; display: block; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .portrait figcaption {
+    position: absolute; left: 50%; bottom: 10px; translate: -50% 0; white-space: nowrap;
+    display: grid; justify-items: center; padding: 8px 16px; border-radius: 999px;
+    background: rgba(1, 18, 44, 0.85); border: 1px solid rgba(227, 178, 92, 0.45); backdrop-filter: blur(6px);
+    font-size: var(--text-sm); line-height: 1.25;
+  }
+  .portrait figcaption strong { font-family: var(--font-heading); color: var(--color-gold); font-size: var(--text-base); }
+  .portrait figcaption span { color: var(--color-text-muted); font-size: 0.875rem; }
+  .intro-copy { display: grid; gap: var(--space-4); }
+
+  /* Selo de quem acompanha, nas perguntas */
+  .guide { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+  .guide img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 1px solid var(--color-gold); }
+  .guide strong { color: var(--color-text); font-weight: 600; }
+  .wizard[data-step='0'] .guide, .wizard[data-step='agenda'] .guide { display: none; }
   h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
   input::placeholder { color: var(--color-text-muted); opacity: 0.75; }
   .step { display: grid; gap: var(--space-4); animation: enter var(--dur) var(--ease); }
@@ -172,18 +208,24 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
   .field-error:empty, .form-error:empty { display: none; }
   .back { justify-self: center; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .cal { min-height: 520px; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--color-bg-raised); border: 1px solid var(--color-border); display: grid; place-items: center; }
-  .cal:has(iframe) { display: block; }
+  @media (min-width: 900px) {
+    .intro { width: min(62rem, calc(100vw - 40px)); margin-left: 50%; translate: -50% 0; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: var(--space-7); }
+    .intro .intro-copy { order: -1; }
+    .intro h1, .intro .eyebrow, [data-step='0'] .lead { text-align: left; }
+    .intro .btn { width: auto; justify-self: start; padding-inline: 40px; }
+    .intro .trust { text-align: left; }
+    .portrait { width: 100%; max-width: 420px; }
+  }
   @media (min-width: 768px) {
     .wizard { padding-top: var(--space-7); }
-    .brand-mark { width: 128px; }
-    .step-wide { width: min(56rem, calc(100vw - 40px)); margin-left: 50%; translate: -50% 0; }
+    .brand-mark { width: 84px; }
+    .step-wide { width: min(40rem, calc(100vw - 40px)); margin-left: 50%; translate: -50% 0; }
   }
 </style>
 
 <script>
   import { validateLead, summary, normalizePhoneBR, campaignOpen, parseReais } from '../lib/lead.mjs';
-  import { openCalendar } from '../lib/cal';
+  import { mountBooking } from '../lib/booking';
 
   const form = document.getElementById('simule') as HTMLFormElement;
   const main = document.querySelector('main.wizard') as HTMLElement;
@@ -223,6 +265,7 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
     const key = path[index];
     allSteps.forEach((s) => (s.hidden = s.dataset.step !== key));
     current = index;
+    main.dataset.step = index === 0 ? '0' : index === agendaIndex ? 'agenda' : 'q';
     if (!focus) return;
     const heading = stepEl(key)?.querySelector<HTMLElement>('h1, h2');
     heading?.setAttribute('tabindex', '-1');
@@ -350,10 +393,9 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
         throw new Error(body.error || 'Confira os campos destacados.');
       }
       busy = false;
+      leadData = result.data;
       go(agendaIndex);
-      openCalendar('#cal', document.getElementById('cal-status'), {
-        name: result.data.nome, email: result.data.email, attendeePhoneNumber: result.data.whatsapp, notes: summary(result.data),
-      });
+      booking.load();
     } catch (error) {
       formError.textContent = (error as Error).message || 'Não conseguimos registrar agora. Tente de novo.';
     } finally {
@@ -363,6 +405,15 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
       submit.textContent = 'Ver horários com a Jéssica';
     }
   });
+
+  // Agenda compacta: usa os dados já validados do formulário; carrega os horários
+  // ao chegar no contato, para aparecerem na hora.
+  let leadData: Record<string, string> | null = null;
+  const booking = mountBooking(form.querySelector<HTMLElement>('[data-booking]')!, () =>
+    leadData ? { nome: leadData.nome, email: leadData.email, whatsapp: leadData.whatsapp, notes: summary(leadData) } : null,
+  );
+  const preload = new MutationObserver(() => { if (current >= contactIndex) booking.load(); });
+  preload.observe(main, { attributes: true, attributeFilter: ['data-step'] });
 
   history.replaceState({ step: 0 }, '', location.pathname + location.search);
   render(0, false);

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CAL_PAGE_URL } from '../lib/cal';
+import Booking from '../components/Booking.astro';
 ---
 <Base
   title="Agende sua conversa | Acesse o Capital"
@@ -9,29 +9,33 @@ import { CAL_PAGE_URL } from '../lib/cal';
 >
   <main id="conteudo" class="page">
     <header class="brand">
-      <img src="/marca.webp" width="280" height="240" alt="Acesse o Capital" class="brand-mark" fetchpriority="high" />
+      <img src="/marca.webp" width="280" height="235" alt="Acesse o Capital" class="brand-mark" />
     </header>
+    <div class="guide">
+      <img src="/jessica-avatar.webp" width="240" height="240" alt="" />
+      <span><strong>Jéssica Souza</strong> · consultora de consórcio e crédito Porto</span>
+    </div>
     <p class="eyebrow">Plantão da Jéssica · Black da Porto</p>
     <h1>Escolha o melhor horário</h1>
     <p class="lead">Uma conversa rápida de 15 minutos para avaliar o seu caso e mostrar a sua simulação.</p>
-    <div id="cal" class="cal" aria-live="polite"><p class="help" id="cal-status">Carregando a agenda…</p></div>
-    <p class="trust">A agenda não abriu? <a href={CAL_PAGE_URL} target="_blank" rel="noopener">Abra em outra aba</a>.</p>
+    <Booking needContact />
   </main>
 </Base>
 
 <style>
-  .page { width: 100%; max-width: 56rem; margin: 0 auto; padding: var(--space-5) 20px var(--space-6); display: grid; gap: var(--space-4); }
+  .page { width: 100%; max-width: 38rem; margin: 0 auto; padding: var(--space-5) 20px var(--space-6); display: grid; gap: var(--space-4); }
   .brand { display: flex; justify-content: center; }
-  .brand-mark { width: 96px; height: auto; border-radius: 20px; box-shadow: 0 0 0 1px var(--color-border), 0 12px 32px -12px rgba(0, 0, 0, 0.6); }
+  .brand-mark { width: 64px; height: auto; filter: drop-shadow(0 6px 18px rgba(227, 178, 92, 0.25)); }
+  .guide { display: flex; align-items: center; justify-content: center; gap: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+  .guide img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 1px solid var(--color-gold); }
+  .guide strong { color: var(--color-text); font-weight: 600; }
   .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
   h1 { font-size: var(--text-2xl); text-align: center; }
   .lead { color: var(--color-text-muted); text-align: center; max-width: 34rem; margin: 0 auto; }
-  .help { color: var(--color-text-muted); font-size: var(--text-sm); }
-  .cal { min-height: 520px; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--color-bg-raised); border: 1px solid var(--color-border); display: grid; place-items: center; }
-  .cal:has(iframe) { display: block; }
+
 </style>
 
 <script>
-  import { openCalendar } from '../lib/cal';
-  openCalendar('#cal', document.getElementById('cal-status'));
+  import { mountBooking } from '../lib/booking';
+  mountBooking(document.querySelector<HTMLElement>('[data-booking]')!).load();
 </script>
