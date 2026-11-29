@@ -10,6 +10,19 @@ export interface BookingPrefill {
 }
 
 type Day = { date: string; slots: string[] };
+type Period = { id: string; label: string; from: number; to: number };
+
+// Manhã, tarde e noite: a lista do dia cabe na tela do celular.
+const PERIODS: Period[] = [
+  { id: 'manha', label: 'Manhã', from: 0, to: 12 },
+  { id: 'tarde', label: 'Tarde', from: 12, to: 18 },
+  { id: 'noite', label: 'Noite', from: 18, to: 24 },
+];
+const hourIn = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'America/Sao_Paulo' });
+const periodOf = (iso: string) => {
+  const h = Number(hourIn.format(new Date(iso)));
+  return PERIODS.find((p) => h >= p.from && h < p.to)!.id;
+};
 
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: TIME_ZONE });
 const dayMonth = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: TIME_ZONE });
@@ -23,6 +36,8 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const daysEl = root.querySelector<HTMLElement>('[data-days]')!;
   const slotsEl = root.querySelector<HTMLElement>('[data-slots]')!;
+  const periodsEl = root.querySelector<HTMLElement>('[data-periods]')!;
+  let currentPeriod = '';
   const contact = root.querySelector<HTMLElement>('[data-contact]');
   const confirm = root.querySelector<HTMLButtonElement>('[data-confirm]')!;
   const needContact = root.dataset.needContact === 'true';
@@ -47,17 +62,36 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(day.date === currentDay));
       const d = dayDate(day.date);
-      b.innerHTML = `<small>${weekday.format(d).replace('.', '')}</small><strong>${dayMonth.format(d)}</strong><small>${day.slots.length} horários</small>`;
-      b.addEventListener('click', () => { currentDay = day.date; chosen = ''; renderDays(); renderSlots(); updateConfirm(); });
+      b.innerHTML = `<small class="wd">${weekday.format(d).replace('.', '')}</small><strong>${dayMonth.format(d)}</strong><small>${day.slots.length} horários</small>`;
+      b.addEventListener('click', () => { currentDay = day.date; chosen = ''; currentPeriod = ''; renderDays(); renderSlots(); updateConfirm(); });
       daysEl.append(b);
     }
     daysEl.hidden = days.length === 0;
   }
 
+  function renderPeriods(day: Day | undefined) {
+    periodsEl.innerHTML = '';
+    const counts = Object.fromEntries(PERIODS.map((p) => [p.id, (day?.slots ?? []).filter((s) => periodOf(s) === p.id).length]));
+    if (!currentPeriod || !counts[currentPeriod]) currentPeriod = PERIODS.find((p) => counts[p.id] > 0)?.id ?? 'manha';
+    for (const p of PERIODS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'period';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(p.id === currentPeriod));
+      b.disabled = counts[p.id] === 0;
+      b.innerHTML = `${p.label}<small>${counts[p.id]} livres</small>`;
+      b.addEventListener('click', () => { currentPeriod = p.id; renderSlots(); });
+      periodsEl.append(b);
+    }
+    periodsEl.hidden = !day;
+  }
+
   function renderSlots() {
     slotsEl.innerHTML = '';
     const day = days.find((d) => d.date === currentDay);
-    for (const iso of day?.slots ?? []) {
+    renderPeriods(day);
+    for (const iso of (day?.slots ?? []).filter((s) => periodOf(s) === currentPeriod)) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'slot';

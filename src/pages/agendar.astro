@@ -8,31 +8,38 @@ import Booking from '../components/Booking.astro';
   path="/agendar"
 >
   <main id="conteudo" class="page">
-    <header class="brand">
+    <header class="topbar">
+      <div class="guide">
+        <img src="/jessica-avatar.webp" width="240" height="240" alt="Jéssica Souza" fetchpriority="high" />
+        <p><strong>Jéssica Souza</strong><span>Consultora de consórcio e crédito Porto</span></p>
+      </div>
       <img src="/marca.webp" width="280" height="235" alt="Acesse o Capital" class="brand-mark" />
     </header>
-    <div class="guide">
-      <img src="/jessica-avatar.webp" width="240" height="240" alt="" />
-      <span><strong>Jéssica Souza</strong> · consultora de consórcio e crédito Porto</span>
+
+    <div class="intro">
+      <p class="eyebrow">Plantão Black da Porto</p>
+      <h1>Escolha o melhor horário</h1>
+      <p class="lead">Uma conversa rápida de 15 minutos, pelo Google Meet, para avaliar o seu caso e mostrar a sua simulação.</p>
     </div>
-    <p class="eyebrow">Plantão da Jéssica · Black da Porto</p>
-    <h1>Escolha o melhor horário</h1>
-    <p class="lead">Uma conversa rápida de 15 minutos para avaliar o seu caso e mostrar a sua simulação.</p>
+
     <Booking needContact />
   </main>
 </Base>
 
 <style>
-  .page { width: 100%; max-width: 38rem; margin: 0 auto; padding: var(--space-5) 20px var(--space-6); display: grid; gap: var(--space-4); }
-  .brand { display: flex; justify-content: center; }
-  .brand-mark { width: 64px; height: auto; filter: drop-shadow(0 6px 18px rgba(227, 178, 92, 0.25)); }
-  .guide { display: flex; align-items: center; justify-content: center; gap: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
-  .guide img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 1px solid var(--color-gold); }
-  .guide strong { color: var(--color-text); font-weight: 600; }
-  .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
-  h1 { font-size: var(--text-2xl); text-align: center; }
-  .lead { color: var(--color-text-muted); text-align: center; max-width: 34rem; margin: 0 auto; }
-
+  .page { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-4) 20px var(--space-7); display: grid; gap: var(--space-5); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .guide { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+  .guide img { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 2px solid var(--color-gold); }
+  .guide p { display: grid; gap: 2px; line-height: 1.3; min-width: 0; }
+  .guide strong { font-size: var(--text-base); font-weight: 700; }
+  .guide span { color: var(--color-text-muted); font-size: 0.875rem; }
+  .brand-mark { width: 44px; height: auto; flex: none; filter: drop-shadow(0 4px 12px rgba(227, 178, 92, 0.3)); }
+  .intro { display: grid; gap: var(--space-3); }
+  .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); line-height: 1.25; }
+  .lead { color: var(--color-text-muted); }
+  @media (min-width: 768px) { .page { padding-top: var(--space-6); } }
 </style>
 
 <script>

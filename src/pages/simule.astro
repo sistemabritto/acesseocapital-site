@@ -17,7 +17,7 @@ const questions = [
     campaign: true,
   },
 ];
-const total = questions.length + 1; // perguntas + contato (data-step do contato)
+const total = questions.length + 1; // data-step do contato
 ---
 <Base
   title="Simule seu crédito | Acesse o Capital"
@@ -25,45 +25,36 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
   path="/simule"
 >
   <main id="conteudo" class="wizard">
-    <header class="brand">
+    <!-- Quem acompanha a simulação: presença da Jéssica em todas as perguntas -->
+    <header class="topbar">
+      <div class="guide">
+        <img src="/jessica-avatar.webp" width="240" height="240" alt="Jéssica Souza" fetchpriority="high" />
+        <p><strong>Jéssica Souza</strong><span>Consultora de consórcio e crédito Porto</span></p>
+      </div>
       <img src="/marca.webp" width="280" height="235" alt="Acesse o Capital" class="brand-mark" />
     </header>
 
-    <!-- Quem acompanha a simulação (aparece nas perguntas) -->
-    <div class="guide" aria-hidden="true">
-      <img src="/jessica-avatar.webp" width="240" height="240" alt="" loading="lazy" />
-      <span><strong>Jéssica Souza</strong> · consultora Porto</span>
-    </div>
-
     <form id="simule" novalidate>
-      <!-- Passo 0: abertura -->
-      <section class="step intro is-active" data-step="0" aria-labelledby="t0">
-        <figure class="portrait">
-          <img src="/jessica-souza.webp" width="640" height="575" alt="Jéssica Souza, consultora de consórcio e crédito Porto" fetchpriority="high" />
-          <figcaption><strong>Jéssica Souza</strong><span>Consultora de consórcio e crédito Porto</span></figcaption>
-        </figure>
-        <div class="intro-copy">
-          <p class="eyebrow">Simulação de consórcio</p>
-          <h1 id="t0">Monte sua simulação de consórcio com a Jéssica</h1>
-          <p class="lead">Responda <span data-count>{questions.length}</span> perguntas rápidas e escolha um horário para ver a sua simulação.</p>
-          <button type="button" class="btn" data-next>Começar a simulação</button>
-          <p class="trust">Leva menos de 1 minuto · suas respostas vão só para ela</p>
-        </div>
-      </section>
-
       {questions.map((q, i) => (
-        <section class="step" data-step={i + 1} data-campaign={q.campaign ? 'true' : undefined} aria-labelledby={`t${i + 1}`} hidden>
-          <p class="progress-label" data-progress>Pergunta {i + 1} de {questions.length}</p>
+        <section class="step" data-step={i + 1} data-campaign={q.campaign ? 'true' : undefined} aria-labelledby={`t${i + 1}`} hidden={i > 0}>
+          <div class="step-head">
+            <button type="button" class="back" data-back aria-label="Voltar para a pergunta anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6" /></svg>
+              Voltar
+            </button>
+            <p class="progress-label" data-progress>Pergunta {i + 1} de {questions.length}</p>
+          </div>
           <div class="progress" aria-hidden="true"><span style={`width:${((i + 1) / total) * 100}%`}></span></div>
           {q.options ? (
             <fieldset class="question" data-key={q.key}>
-              <legend><h2 id={`t${i + 1}`}>{q.title}</h2></legend>
+              <legend><h1 id={`t${i + 1}`}>{q.title}</h1></legend>
               {q.help && <p class="help">{q.help}</p>}
               <div class="options">
                 {q.options.map((opt) => (
                   <label class="option">
                     <input type="radio" name={q.key} value={opt} required />
                     <span>{opt}</span>
+                    <svg class="tick" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
                   </label>
                 ))}
               </div>
@@ -71,7 +62,7 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
             </fieldset>
           ) : (
             <div class="question" data-key={q.key}>
-              <h2 id={`t${i + 1}`}><label for="parcela">{q.title}</label></h2>
+              <h1 id={`t${i + 1}`}><label for="parcela">{q.title}</label></h1>
               <div class="money">
                 <span aria-hidden="true">R$</span>
                 <input id="parcela" name="parcela" inputmode="numeric" autocomplete="off" placeholder="Ex.: 2.000"
@@ -82,48 +73,55 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
               <button type="button" class="btn" data-next>Continuar</button>
             </div>
           )}
-          <button type="button" class="btn btn-ghost back" data-back>Voltar</button>
         </section>
       ))}
 
       <!-- Contato -->
       <section class="step" data-step={total} aria-labelledby="tc" hidden>
-        <p class="progress-label">Último passo</p>
+        <div class="step-head">
+          <button type="button" class="back" data-back aria-label="Voltar para a pergunta anterior">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6" /></svg>
+            Voltar
+          </button>
+          <p class="progress-label">Último passo</p>
+        </div>
         <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
-        <h2 id="tc">Para quem é a simulação?</h2>
-        <div class="field">
-          <label for="nome">Seu nome</label>
-          <input id="nome" name="nome" autocomplete="name" autocapitalize="words" required />
-          <p class="field-error" role="alert" data-error="nome"></p>
-        </div>
-        <div class="field">
-          <label for="whatsapp">WhatsApp com DDD</label>
-          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(71) 99999-9999" required />
-          <p class="field-error" role="alert" data-error="whatsapp"></p>
-        </div>
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-help" required />
-          <p id="email-help" class="help">Para receber a confirmação do horário.</p>
-          <p class="field-error" role="alert" data-error="email"></p>
+        <h1 id="tc">Para quem é a simulação?</h1>
+        <div class="fields">
+          <div class="field">
+            <label for="nome">Seu nome</label>
+            <input id="nome" name="nome" autocomplete="name" autocapitalize="words" required />
+            <p class="field-error" role="alert" data-error="nome"></p>
+          </div>
+          <div class="field">
+            <label for="whatsapp">WhatsApp com DDD</label>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(71) 99999-9999" required />
+            <p class="field-error" role="alert" data-error="whatsapp"></p>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-help" required />
+            <p id="email-help" class="help">Para receber a confirmação e o link da conversa.</p>
+            <p class="field-error" role="alert" data-error="email"></p>
+          </div>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="_hp_url">Deixe em branco</label>
           <input id="_hp_url" name="_hp_url" tabindex="-1" autocomplete="one-time-code" />
         </div>
-        <p class="form-error" role="alert" id="form-error"></p>
-        <button type="submit" class="btn" id="submit">Ver horários com a Jéssica</button>
-        <p class="trust">Ao continuar, você concorda com a <a href="/privacidade">política de privacidade</a>.</p>
-        <button type="button" class="btn btn-ghost back" data-back>Voltar</button>
+        <div class="actions">
+          <p class="form-error" role="alert" id="form-error"></p>
+          <button type="submit" class="btn" id="submit">Ver horários com a Jéssica</button>
+          <p class="trust">Ao continuar, você concorda com a <a href="/privacidade">política de privacidade</a>.</p>
+        </div>
       </section>
 
       <!-- Agenda -->
-      <section class="step step-wide" data-step={total + 1} aria-labelledby="ta" hidden>
-        <h2 id="ta">Escolha o melhor horário</h2>
-        <p class="lead">Recebemos suas respostas. Agora marque uma conversa rápida de 15 minutos com a Jéssica para ver a sua simulação.</p>
+      <section class="step" data-step={total + 1} aria-labelledby="ta" hidden>
+        <h1 id="ta">Escolha o melhor horário</h1>
+        <p class="lead">Recebemos suas respostas. Agora marque uma conversa rápida de 15 minutos com a Jéssica, pelo Google Meet.</p>
         <Booking />
       </section>
-
     </form>
 
     <noscript>
@@ -133,93 +131,84 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
 </Base>
 
 <style>
-  .wizard { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-5) 20px var(--space-6); }
-  .brand { display: flex; justify-content: center; margin-bottom: var(--space-4); }
-  .brand-mark { width: 64px; height: auto; filter: drop-shadow(0 6px 18px rgba(227, 178, 92, 0.25)); }
+  /* Ritmo vertical na escala 4/8: 8 dentro de um campo, 16 entre itens, 24 entre blocos, 32 entre seções.
+     Serifada só no título da pergunta; tudo que tem borda (opções, campos, botões) usa a sem serifa. */
+  .wizard { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-4) 20px var(--space-7); }
 
-  /* Retrato da Jéssica na abertura: arco dourado atrás do recorte sem fundo */
-  .intro { gap: var(--space-5); }
-  .portrait { margin: 0; position: relative; justify-self: center; width: min(100%, 240px); }
-  .portrait::before {
-    content: ''; position: absolute; inset: 12% 6% 0; border-radius: 999px 999px 28px 28px;
-    background: radial-gradient(120% 90% at 50% 20%, rgba(227, 178, 92, 0.35), rgba(192, 120, 48, 0.12) 55%, transparent 75%), var(--color-bg-raised);
-    border: 1px solid rgba(227, 178, 92, 0.35);
-  }
-  .portrait img { position: relative; width: 100%; height: auto; display: block; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
-  .portrait figcaption {
-    position: absolute; left: 50%; bottom: 10px; translate: -50% 0; white-space: nowrap;
-    display: grid; justify-items: center; padding: 8px 16px; border-radius: 999px;
-    background: rgba(1, 18, 44, 0.85); border: 1px solid rgba(227, 178, 92, 0.45); backdrop-filter: blur(6px);
-    font-size: var(--text-sm); line-height: 1.25;
-  }
-  .portrait figcaption strong { font-family: var(--font-heading); color: var(--color-gold); font-size: var(--text-base); }
-  .portrait figcaption span { color: var(--color-text-muted); font-size: 0.875rem; }
-  .intro-copy { display: grid; gap: var(--space-4); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); margin-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); }
+  .guide { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+  .guide img { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 2px solid var(--color-gold); }
+  .guide p { display: grid; gap: 2px; line-height: 1.3; min-width: 0; }
+  .guide strong { font-size: var(--text-base); font-weight: 700; }
+  .guide span { color: var(--color-text-muted); font-size: 0.875rem; }
+  .brand-mark { width: 44px; height: auto; flex: none; filter: drop-shadow(0 4px 12px rgba(227, 178, 92, 0.3)); }
 
-  /* Selo de quem acompanha, nas perguntas */
-  .guide { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
-  .guide img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 1px solid var(--color-gold); }
-  .guide strong { color: var(--color-text); font-weight: 600; }
-  .wizard[data-step='0'] .guide, .wizard[data-step='agenda'] .guide { display: none; }
-  h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
-  input::placeholder { color: var(--color-text-muted); opacity: 0.75; }
-  .step { display: grid; gap: var(--space-4); animation: enter var(--dur) var(--ease); }
+  .step { display: grid; gap: var(--space-5); animation: enter var(--dur) var(--ease); }
   .step[hidden] { display: none; }
-  .step-wide { max-width: 100%; }
-  @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
-  h1 { font-size: var(--text-2xl); text-align: center; }
-  h2 { font-size: var(--text-xl); }
-  .lead { color: var(--color-text-muted); }
-  [data-step="0"] .lead { text-align: center; }
-  .progress-label { color: var(--color-text-muted); font-size: var(--text-sm); }
-  .progress { height: 4px; background: var(--color-border); border-radius: 99px; overflow: hidden; margin-top: calc(var(--space-2) * -1); }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .step-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; margin-bottom: calc(var(--space-5) * -1 + var(--space-2)); }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 var(--space-2) 0 0;
+    background: none; border: 0; color: var(--color-text-muted); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer;
+  }
+  .back:hover { color: var(--color-text); }
+  .back[hidden] { visibility: hidden; display: inline-flex; }
+  .progress-label { color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .progress { height: 4px; background: var(--color-border); border-radius: 99px; overflow: hidden; }
   .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-gold-strong), var(--color-gold)); transition: width var(--dur) var(--ease); }
+
+  h1 { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); line-height: 1.25; letter-spacing: -0.005em; }
+  h1[tabindex='-1']:focus { outline: none; }
+  .lead { color: var(--color-text-muted); }
+  .help { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
+
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-4); }
-  legend { padding: 0; }
+  legend { padding: 0; margin-bottom: 0; }
   .question { display: grid; gap: var(--space-4); }
+  .question > .btn { margin-top: var(--space-2); }
+
   .options { display: grid; gap: var(--space-3); }
   .option {
-    position: relative; display: flex; align-items: center; min-height: var(--tap);
-    padding: 14px var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
-    background: var(--color-surface); cursor: pointer;
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+    min-height: 56px; padding: 14px var(--space-4) 14px 18px;
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface);
+    font-family: var(--font-body); cursor: pointer;
     transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   }
   .option:hover { border-color: var(--color-gold); }
   .option:active { transform: scale(0.99); }
   .option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .option span { font-weight: 600; line-height: 1.35; }
+  .option .tick { flex: none; color: var(--color-gold); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
   .option:has(input:checked) { border-color: var(--color-gold); background: var(--color-gold-soft); }
+  .option:has(input:checked) .tick { opacity: 1; }
   .option:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-  .option span { font-weight: 600; }
+
+  .fields { display: grid; gap: var(--space-5); }
   .field { display: grid; gap: var(--space-2); }
-  label { font-weight: 600; }
+  label { font-weight: 600; font-family: var(--font-body); }
+  h1 label { font: inherit; }
   input:not([type='radio']) {
     width: 100%; min-height: var(--tap); padding: 12px 14px;
     border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
-    background: var(--color-bg-raised); color: var(--color-text); font: inherit;
+    background: var(--color-bg-raised); color: var(--color-text); font: inherit; font-family: var(--font-body);
   }
   input:not([type='radio']):focus { border-color: var(--color-gold); }
   input[aria-invalid='true'] { border-color: var(--color-error); }
-  .money { display: flex; align-items: center; gap: var(--space-2); }
-  .money span { font-weight: 700; color: var(--color-gold); font-size: var(--text-lg); }
-  .money input { font-size: var(--text-lg); font-weight: 700; }
-  .help { color: var(--color-text-muted); font-size: var(--text-sm); }
-  .field-error, .form-error { color: var(--color-error); font-size: var(--text-sm); min-height: 0; }
+  input::placeholder { color: var(--color-text-muted); opacity: 0.75; }
+  .money { position: relative; }
+  .money span { position: absolute; left: 16px; top: 50%; translate: 0 -50%; font-weight: 700; color: var(--color-gold); pointer-events: none; }
+  .money input { padding-left: 52px; font-size: var(--text-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .field-error, .form-error { color: var(--color-error); font-size: var(--text-sm); }
   .field-error:empty, .form-error:empty { display: none; }
-  .back { justify-self: center; }
+  .actions { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  @media (min-width: 900px) {
-    .intro { width: min(62rem, calc(100vw - 40px)); margin-left: 50%; translate: -50% 0; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: var(--space-7); }
-    .intro .intro-copy { order: -1; }
-    .intro h1, .intro .eyebrow, [data-step='0'] .lead { text-align: left; }
-    .intro .btn { width: auto; justify-self: start; padding-inline: 40px; }
-    .intro .trust { text-align: left; }
-    .portrait { width: 100%; max-width: 420px; }
-  }
+
   @media (min-width: 768px) {
-    .wizard { padding-top: var(--space-7); }
-    .brand-mark { width: 84px; }
-    .step-wide { width: min(40rem, calc(100vw - 40px)); margin-left: 50%; translate: -50% 0; }
+    .wizard { padding-top: var(--space-6); }
+    .topbar { margin-bottom: var(--space-6); }
   }
 </style>
 
@@ -236,9 +225,9 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
   const campaignStep = allSteps.find((s) => s.dataset.campaign === 'true');
   if (campaignStep && !campaignOpen()) campaignStep.remove();
 
-  // Caminho: abertura, perguntas, contato, agenda.
+  // Caminho: perguntas, contato, agenda (sem tela de abertura).
   const path = allSteps.filter((s) => s.isConnected && /^\d+$/.test(s.dataset.step ?? '')).map((s) => s.dataset.step!);
-  const questionKeys = path.slice(1, -2);
+  const questionKeys = path.slice(0, -2);
   const contactIndex = path.length - 2;
   const agendaIndex = path.length - 1;
   let current = 0;
@@ -265,7 +254,9 @@ const total = questions.length + 1; // perguntas + contato (data-step do contato
     const key = path[index];
     allSteps.forEach((s) => (s.hidden = s.dataset.step !== key));
     current = index;
-    main.dataset.step = index === 0 ? '0' : index === agendaIndex ? 'agenda' : 'q';
+    main.dataset.step = index === agendaIndex ? 'agenda' : 'q';
+    // Na primeira pergunta não há para onde voltar.
+    allSteps.forEach((s) => s.querySelectorAll<HTMLElement>('[data-back]').forEach((b) => (b.hidden = index === 0)));
     if (!focus) return;
     const heading = stepEl(key)?.querySelector<HTMLElement>('h1, h2');
     heading?.setAttribute('tabindex', '-1');
