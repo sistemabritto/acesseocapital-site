@@ -164,7 +164,9 @@ const total = questions.length + 1; // data-step do contato
   .help { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
 
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-4); }
-  legend { padding: 0; margin-bottom: 0; }
+  /* legend não respeita o gap do grid: o respiro vem dele mesmo */
+  legend { padding: 0; margin-bottom: var(--space-4); }
+  legend + .help { margin-top: calc(var(--space-2) * -1); }
   .question { display: grid; gap: var(--space-4); }
   .question > .btn { margin-top: var(--space-2); }
 
