@@ -1,6 +1,7 @@
 // Lógica da agenda compacta (componente Booking.astro).
 import { thanksUrl, TIME_ZONE } from './cal';
 import { normalizePhoneBR } from './lead.mjs';
+import { parseGuest } from './guest.mjs';
 
 export interface BookingPrefill {
   nome: string;
@@ -32,7 +33,15 @@ const longDay = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: '2-digi
 // "2026-11-30" como meio-dia no fuso, para o nome do dia não escorregar.
 const dayDate = (ymd: string) => new Date(`${ymd}T12:00:00-03:00`);
 
-export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | null = () => null): { load: () => void } {
+interface BookingOptions {
+  prefill?: () => BookingPrefill | null;
+  plantao?: boolean;
+}
+
+export function mountBooking(
+  root: HTMLElement,
+  { prefill = () => null, plantao = false }: BookingOptions = {},
+): { load: () => void } {
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const daysEl = root.querySelector<HTMLElement>('[data-days]')!;
   const slotsEl = root.querySelector<HTMLElement>('[data-slots]')!;
@@ -40,6 +49,12 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
   let currentPeriod = '';
   const contact = root.querySelector<HTMLElement>('[data-contact]');
   const confirm = root.querySelector<HTMLButtonElement>('[data-confirm]')!;
+  const guestBox = root.querySelector<HTMLElement>('[data-guest]')!;
+  const guestToggle = root.querySelector<HTMLInputElement>('[data-guest-toggle]')!;
+  const guestFields = root.querySelector<HTMLElement>('[data-guest-fields]')!;
+  const guestNome = root.querySelector<HTMLInputElement>('[data-guest-nome]')!;
+  const guestEmail = root.querySelector<HTMLInputElement>('[data-guest-email]')!;
+  root.querySelector<HTMLElement>('[data-cal-fallback]')!.hidden = plantao;
   const needContact = root.dataset.needContact === 'true';
   let days: Day[] = [];
   let currentDay = '';
@@ -51,7 +66,23 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
     const el = root.querySelector<HTMLElement>(`[data-error="${key}"]`);
     if (el) el.textContent = message;
     root.querySelector(`[name="${key}"]`)?.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (key === 'convidadoEmail') guestEmail.setAttribute('aria-invalid', message ? 'true' : 'false');
   };
+
+  // Os botões são recriados a cada escolha: devolve o foco ao escolhido, para quem usa teclado.
+  const refocus = (box: HTMLElement) =>
+    box.querySelector<HTMLElement>('[aria-selected="true"], [aria-checked="true"]')?.focus({ preventScroll: true });
+  // Setas andam entre os dias, períodos e horários; Enter ou espaço escolhe.
+  [daysEl, periodsEl, slotsEl].forEach((box) => box.addEventListener('keydown', (event) => {
+    const { key } = event as KeyboardEvent;
+    const move = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 0;
+    if (!move) return;
+    const items = [...box.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (at < 0) return;
+    event.preventDefault();
+    items[(at + move + items.length) % items.length].focus();
+  }));
 
   function renderDays() {
     daysEl.innerHTML = '';
@@ -63,10 +94,10 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
       b.setAttribute('aria-selected', String(day.date === currentDay));
       const d = dayDate(day.date);
       b.innerHTML = `<small class="wd">${weekday.format(d).replace('.', '')}</small><strong>${dayMonth.format(d)}</strong><small>${day.slots.length} horários</small>`;
-      b.addEventListener('click', () => { currentDay = day.date; chosen = ''; currentPeriod = ''; renderDays(); renderSlots(); updateConfirm(); });
+      b.addEventListener('click', () => { currentDay = day.date; chosen = ''; currentPeriod = ''; renderDays(); renderSlots(); updateConfirm(); refocus(daysEl); });
       daysEl.append(b);
     }
-    daysEl.hidden = days.length === 0;
+    daysEl.hidden = plantao || days.length === 0;
   }
 
   function renderPeriods(day: Day | undefined) {
@@ -81,7 +112,7 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
       b.setAttribute('aria-selected', String(p.id === currentPeriod));
       b.disabled = counts[p.id] === 0;
       b.innerHTML = `${p.label}<small>${counts[p.id]} livres</small>`;
-      b.addEventListener('click', () => { currentPeriod = p.id; renderSlots(); });
+      b.addEventListener('click', () => { currentPeriod = p.id; renderSlots(); refocus(periodsEl); });
       periodsEl.append(b);
     }
     periodsEl.hidden = !day;
@@ -102,8 +133,10 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
         chosen = iso;
         setError('form');
         renderSlots();
+        refocus(slotsEl);
         updateConfirm();
         if (contact) contact.hidden = false;
+        guestBox.hidden = false;
         confirm.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
       });
       slotsEl.append(b);
@@ -125,11 +158,14 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
     loaded = true;
     status.textContent = 'Carregando horários…';
     try {
-      const response = await fetch('/api/slots', { headers: { accept: 'application/json' } });
+      const response = await fetch(plantao ? '/api/slots?plantao=1' : '/api/slots', { headers: { accept: 'application/json' } });
       const body = await response.json();
       if (!response.ok || !body.ok) throw new Error(body.error);
       days = body.days as Day[];
-      if (!days.length) { status.textContent = 'Sem horários livres nos próximos dias. Use o link abaixo ou chame no WhatsApp.'; return; }
+      if (!days.length) {
+        status.textContent = plantao ? 'Não há horários disponíveis para o plantão de 30/11.' : 'Sem horários livres nos próximos dias. Veja a agenda completa abaixo.';
+        return;
+      }
       currentDay = currentDay && days.some((d) => d.date === currentDay) ? currentDay : days[0].date;
       status.textContent = '';
       renderDays();
@@ -137,7 +173,7 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
       updateConfirm();
     } catch {
       loaded = false;
-      status.textContent = 'Não conseguimos carregar a agenda. Use o link abaixo para marcar.';
+      status.textContent = plantao ? 'Não conseguimos carregar a agenda. Recarregue a página em instantes.' : 'Não conseguimos carregar a agenda. Use o link abaixo para marcar.';
     }
   }
 
@@ -154,10 +190,25 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
     return ok ? data : null;
   }
 
+  // Campos de quem vai junto: só aparecem (e só são enviados) quando a pessoa marca.
+  guestToggle.addEventListener('change', () => {
+    guestFields.hidden = !guestToggle.checked;
+    setError('convidadoEmail');
+    if (guestToggle.checked) guestNome.focus();
+  });
+  // No /simule a agenda fica dentro do formulário: Enter aqui não pode reenviar a simulação.
+  [guestToggle, guestFields].forEach((el) => el.addEventListener('keydown', (event) => { if ((event as KeyboardEvent).key === 'Enter') event.preventDefault(); }));
+  guestEmail.addEventListener('input', () => { setError('convidadoEmail'); guestEmail.setAttribute('aria-invalid', 'false'); });
+
   confirm.addEventListener('click', async () => {
     if (!chosen || busy) return;
     const data = contactData();
     if (!data) return;
+    const convidado = guestToggle.checked ? { nome: guestNome.value, email: guestEmail.value } : undefined;
+    const guestError = parseGuest(convidado, data.email).errors.convidadoEmail ?? '';
+    setError('convidadoEmail', guestError);
+    guestEmail.setAttribute('aria-invalid', guestError ? 'true' : 'false');
+    if (guestError) { guestEmail.focus(); return; }
     busy = true;
     confirm.disabled = true;
     confirm.textContent = 'Marcando…';
@@ -166,7 +217,7 @@ export function mountBooking(root: HTMLElement, prefill: () => BookingPrefill | 
       const response = await fetch('/api/book', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ start: chosen, ...data }),
+        body: JSON.stringify({ start: chosen, ...data, plantao, convidado }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.ok) {

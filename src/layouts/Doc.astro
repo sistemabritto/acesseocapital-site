@@ -1,0 +1,26 @@
+---
+// Páginas de texto (termos e privacidade).
+import Base from './Base.astro';
+
+interface Props { title: string; heading: string; description: string; path: string; updated: string }
+const { title, heading, description, path, updated } = Astro.props;
+---
+<Base title={title} description={description} path={path}>
+  <main id="conteudo" class="doc">
+    <a href="/" class="back">← Voltar para o site</a>
+    <h1>{heading}</h1>
+    <p class="updated">Atualizado em {updated}</p>
+    <slot />
+  </main>
+</Base>
+
+<style>
+  .doc { width: 100%; max-width: 42rem; margin: 0 auto; padding: var(--space-6) 20px; display: grid; gap: var(--space-4); }
+  .doc h1 { font-size: var(--text-2xl); }
+  .doc :global(h2) { font-size: var(--text-lg); margin-top: var(--space-4); color: var(--color-gold); }
+  .doc :global(p), .doc :global(li) { color: var(--color-text-muted); }
+  .doc :global(strong) { color: var(--color-text); }
+  .doc :global(ul) { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-2); }
+  .back { font-size: var(--text-sm); display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+  .updated { font-size: var(--text-sm); }
+</style>

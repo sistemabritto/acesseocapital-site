@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Booking from '../components/Booking.astro';
+import ConsultantHeader from '../components/ConsultantHeader.astro';
 ---
 <Base
   title="Agende sua conversa | Acesse o Capital"
@@ -8,35 +9,37 @@ import Booking from '../components/Booking.astro';
   path="/agendar"
 >
   <main id="conteudo" class="page">
-    <header class="topbar">
-      <div class="guide">
-        <img src="/jessica-avatar.webp" width="240" height="240" alt="Jéssica Souza" fetchpriority="high" />
-        <p><strong>Jéssica Souza</strong><span>Consultora de consórcio e crédito Porto</span></p>
-      </div>
-      <img src="/marca.webp" width="280" height="235" alt="Acesse o Capital" class="brand-mark" />
-    </header>
+    <ConsultantHeader showPose />
 
     <div class="intro">
-      <p class="eyebrow">Plantão Black da Porto</p>
-      <h1>Escolha o melhor horário</h1>
-      <p class="lead">Uma conversa rápida de 15 minutos, pelo Google Meet, para avaliar o seu caso e mostrar a sua simulação.</p>
+      <p class="plantao" data-plantao hidden>Plantão Black November da Porto · 30/11</p>
+      <p class="eyebrow" data-mes>Agenda de dezembro aberta</p>
+      <h1>Escolha seu horário</h1>
+      <p class="lead">15 min com a Jéssica pelo Google Meet, sem compromisso.</p>
+      <p class="hours">Seg. a sáb., 8h às 20h · Dom., 9h às 17h</p>
     </div>
 
     <Booking needContact />
+
+    <ul class="prep" aria-label="Para aproveitar melhor a conversa">
+      <li><strong>O bem</strong><span>Carro, moto ou imóvel, e o valor que você tem em mente.</span></li>
+      <li><strong>A parcela</strong><span>Quanto cabe no seu mês sem apertar.</span></li>
+      <li><strong>O lance</strong><span>Se pensa em usar o 13º ou uma reserva para antecipar.</span></li>
+    </ul>
   </main>
 </Base>
 
 <style>
   .page { width: 100%; max-width: var(--content); margin: 0 auto; padding: var(--space-4) 20px var(--space-7); display: grid; gap: var(--space-5); }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
-  .guide { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
-  .guide img { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; background: var(--color-surface); border: 2px solid var(--color-gold); }
-  .guide p { display: grid; gap: 2px; line-height: 1.3; min-width: 0; }
-  .guide strong { font-size: var(--text-base); font-weight: 700; }
-  .guide span { color: var(--color-text-muted); font-size: 0.875rem; }
-  .brand-mark { width: 44px; height: auto; flex: none; filter: drop-shadow(0 4px 12px rgba(227, 178, 92, 0.3)); }
-  .intro { display: grid; gap: var(--space-3); }
-  .eyebrow { color: var(--color-gold); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .intro { display: grid; gap: var(--space-2); }
+  .plantao, .eyebrow { color: var(--color-gold); font-size: .875rem; font-weight: 700; }
+  .plantao[hidden], .eyebrow[hidden] { display: none; }
+  .hours { color: var(--color-text-muted); font-size: .875rem; }
+  .prep { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  .prep li { display: grid; gap: 2px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+  .prep strong { font-size: .875rem; color: var(--color-gold); }
+  .prep span { font-size: .8125rem; line-height: 1.35; color: var(--color-text-muted); }
+  @media (max-width: 420px) { .prep { grid-template-columns: 1fr; } .prep li { grid-template-columns: 5.5rem 1fr; align-items: baseline; } }
   h1 { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); line-height: 1.25; }
   .lead { color: var(--color-text-muted); }
   @media (min-width: 768px) { .page { padding-top: var(--space-6); } }
@@ -44,5 +47,12 @@ import Booking from '../components/Booking.astro';
 
 <script>
   import { mountBooking } from '../lib/booking';
-  mountBooking(document.querySelector<HTMLElement>('[data-booking]')!).load();
+  import { BLACK_NOVEMBER_DATE, dateInCalendar } from '../lib/cal';
+  // 03/12: o link curto /agenda ainda leva utm_campaign=black_porto; depois de 30/11 o modo plantão some
+  // e a agenda normal aparece (antes mostrava "sem horários").
+  const plantao = new URLSearchParams(location.search).get('utm_campaign') === 'black_porto'
+    && dateInCalendar(new Date()) <= BLACK_NOVEMBER_DATE;
+  document.querySelector<HTMLElement>('[data-plantao]')!.hidden = !plantao;
+  document.querySelector<HTMLElement>('[data-mes]')!.hidden = plantao;
+  mountBooking(document.querySelector<HTMLElement>('[data-booking]')!, { plantao }).load();
 </script>

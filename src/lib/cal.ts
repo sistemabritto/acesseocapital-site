@@ -5,6 +5,10 @@ export const CAL_USERNAME = 'jessica-souza-pqfrny';
 export const CAL_EVENT_SLUG = 'simulacao';
 export const CAL_PAGE_URL = `https://cal.com/${CAL_USERNAME}/${CAL_EVENT_SLUG}`;
 export const TIME_ZONE = 'America/Sao_Paulo';
+export const BLACK_NOVEMBER_DATE = '2026-11-30';
+
+const calendarDate = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
+export const dateInCalendar = (date: Date): string => calendarDate.format(date);
 
 /** URL do /obrigado com o primeiro nome e o horário marcado. */
 export function thanksUrl(name: string | undefined, startIso: string | undefined): string {

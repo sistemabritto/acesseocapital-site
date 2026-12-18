@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Largada | Acesse o Capital</title>
+<meta name="description" content="Aula, planilha de orçamento e checklist para montar a sua estratégia de sair do aluguel. Com a Jéssica, consultora Porto de consórcio.">
+<!-- PRÉVIA: remover a linha abaixo só na hora de publicar -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#01122c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Plano de Largada | Acesse o Capital">
+<meta property="og:description" content="Aula, planilha de orçamento e checklist para montar a sua estratégia de sair do aluguel. Com a Jéssica, consultora Porto de consórcio.">
+<link rel="icon" href="/plano-de-largada/assets/favicon.png" type="image/png">
+
+<!--
+  ANTES DE PUBLICAR
+  1. Link de pagamento OpenPix (Woovi), só Pix: trocar o href do botão id="checkout" (único lugar).
+  2. WhatsApp: já aponta para o número da Jéssica, no link id="whatsapp" (único lugar).
+  3. Resolver e apagar tudo que tem class="pend" (e a faixa class="previa").
+  4. Remover o noindex acima.
+-->
+
+<!-- Meta Pixel: só carrega em acesseocapital.com.br (com ou sem www); nunca em prévia.
+     Sem <noscript>, porque a imagem dispararia também na prévia. -->
+<script>
+if (/^(www\.)?acesseocapital\.com\.br$/.test(location.hostname)) {
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+// Sem captura automática de botões e formulários. Nenhum evento leva dado pessoal.
+fbq('set', 'autoConfig', false, '1182704264713968');
+fbq('init', '1182704264713968');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'Plano de Largada', content_category: 'produto de entrada'});
+}
+</script>
+
+<style>
+/* Tokens: cópia de src/styles/tokens.css do site. Ao portar, usar os de lá. */
+:root{
+  --color-bg:#01122c;--color-bg-raised:#0a1f42;--color-surface:#0f2a55;--color-border:#22406f;--color-border-strong:#5b7db3;
+  --color-text:#f4eee2;--color-text-muted:#b9c3d6;--color-gold:#e3b25c;--color-gold-strong:#c07830;--color-gold-soft:rgba(227,178,92,.14);
+  --color-on-gold:#0a1730;--color-focus:#f6d38f;
+  --color-cream-muted:#354461;--color-cream-gold:#704615;--color-cream-line:#cbbfae;
+  --font-heading:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,ui-serif,serif;
+  --font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --radius:14px;--radius-sm:10px;--ease:cubic-bezier(.2,.7,.2,1);
+  --gap-section:clamp(56px,8vw,104px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 1.125rem/1.55 var(--font-body)}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2{font-family:var(--font-heading);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.85rem,1.3rem + 2.4vw,3.1rem);line-height:1.1}
+h3{font:700 1.2rem/1.35 var(--font-body)}
+em{font-style:normal;color:var(--color-gold)}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;border-radius:4px}
+.shell{width:min(100% - 40px,70rem);margin-inline:auto}
+.sec{padding-block:var(--gap-section)}
+.raised{background:var(--color-bg-raised)}
+.stack>*+*{margin-top:1rem}
+.muted{color:var(--color-text-muted)}
+.read{max-width:38rem}
+.split{display:grid;gap:28px}
+.cream{background:var(--color-text);color:var(--color-on-gold)}
+.cream em{color:var(--color-cream-gold)}
+.cream .muted{color:var(--color-cream-muted)}
+.cream :focus-visible{outline-color:var(--color-cream-gold)}
+.skip{position:absolute;left:-999px;top:0;background:var(--color-gold);color:var(--color-on-gold);padding:12px 18px;z-index:5}
+.skip:focus{left:8px;top:8px}
+
+/* Marcação da prévia */
+.previa{background:#ffe08a;color:#2b1d00;font-size:.875rem;line-height:1.35;font-weight:600;text-align:center;padding:7px 16px}
+.pend{display:inline-block;max-width:100%;background:#ffe08a;color:#2b1d00;border:1px dashed #7a5200;border-radius:6px;padding:2px 8px;font:600 .875rem/1.4 var(--font-body);letter-spacing:0;text-align:left;vertical-align:middle}
+
+/* Botão e link */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;width:100%;padding:14px 18px;border-radius:var(--radius-sm);background:var(--color-gold);color:var(--color-on-gold);font-weight:700;font-size:1.125rem;line-height:1.25;text-align:center;text-wrap:balance;text-decoration:none;transition:transform .12s var(--ease),background-color .12s var(--ease);touch-action:manipulation}
+.btn:hover{background:#efc478;transform:translateY(-2px)}
+.btn:active{transform:none;background:#d4a149}
+.btn svg{width:20px;height:20px;flex:none}
+/* Secundário: no celular divide a tela com o botão de urgência, então não compete com ele */
+.btn.alt{background:transparent;color:var(--color-text);border:2px solid var(--color-gold)}
+.btn.alt:hover{background:var(--color-gold-soft)}
+.action{max-width:25rem}
+.trust{margin-top:10px;font-size:1rem;line-height:1.45;color:var(--color-text-muted)}
+
+/* Topo */
+.top{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--color-border);font:600 1.1rem/1.1 var(--font-heading)}
+.top img{width:34px}
+.hero{display:grid;gap:28px;padding-top:24px}
+h1{font-size:clamp(2.3rem,1.35rem + 4.1vw,4.5rem);line-height:1.02;letter-spacing:-.04em}
+h1 em{display:block}
+.lead{margin-top:16px;font-size:clamp(1.125rem,1rem + .4vw,1.3rem);max-width:34em}
+.hero .action{margin-top:22px}
+.with{margin-top:22px;font-size:1rem}
+.portrait{position:relative;isolation:isolate;display:grid;justify-items:center;align-self:end}
+.portrait::before{content:'';position:absolute;z-index:-1;inset:4% 8% 0;border:1px solid rgb(227 178 92/.35);border-bottom:0;border-radius:50% 50% 0 0/43% 43% 0 0;background:radial-gradient(ellipse at 50% 60%,#2c4770,var(--color-bg-raised) 78%)}
+.portrait img{width:min(72%,16rem);translate:9% 0}
+.portrait figcaption{width:100%;background:var(--color-bg-raised);border-top:1px solid rgb(227 178 92/.35);padding:13px 16px 15px;text-align:center;font-size:1rem;color:var(--color-text-muted)}
+.portrait strong{display:block;font:600 1.375rem/1.3 var(--font-heading);color:var(--color-text)}
+
+/* Dores */
+.pains li{padding-block:24px;border-top:1px solid var(--color-border);font:500 clamp(1.25rem,1.1rem + .7vw,1.6rem)/1.4 var(--font-heading)}
+.pains li:first-child{border-top:0;padding-top:0}
+.pains li:last-child{padding-bottom:0}
+
+/* Vantagens: os três degraus vêm das três barras da marca */
+.bars{width:min(100%,15rem)}
+.ticks li{display:grid;grid-template-columns:24px 1fr;gap:14px;padding-block:16px;border-top:1px solid var(--color-border)}
+.ticks li:last-child{border-bottom:1px solid var(--color-border)}
+.ticks svg{width:24px;height:24px;margin-top:2px;color:var(--color-gold)}
+
+/* Peças */
+.pieces{display:grid;gap:16px;margin-top:28px}
+.piece{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:24px}
+.piece>svg{width:36px;height:36px;color:var(--color-gold);margin-bottom:16px}
+.piece .pend{margin-top:14px}
+
+/* Carta da Jéssica */
+.sign{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:1rem;line-height:1.35}
+.sign img{width:76px;height:76px;border-radius:50%;background:var(--color-surface);object-fit:cover}
+.sign strong{display:block;font:600 1.25rem/1.2 var(--font-heading)}
+
+/* 12 meses */
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:26rem}
+.months i{aspect-ratio:1;border:1px solid var(--color-border-strong);border-radius:8px;display:grid;place-items:center;color:var(--color-text-muted)}
+.months svg{width:52%}
+
+/* Prévias */
+.previews{display:grid;gap:20px;margin-block:28px 32px}
+.frame{aspect-ratio:4/3;border:2px dashed var(--color-border-strong);border-radius:var(--radius);display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:var(--color-bg)}
+.frame svg{width:44px;height:44px;color:var(--color-border-strong)}
+.previews p{margin-top:12px}
+
+.urge{border-block:1px solid rgb(227 178 92/.35);background:linear-gradient(var(--color-gold-soft),var(--color-gold-soft)),var(--color-bg)}
+
+.three{display:grid;gap:28px}
+.three p{color:var(--color-text-muted)}
+.three .q{font:600 clamp(1.6rem,1.3rem + 1.3vw,2.2rem)/1.15 var(--font-heading);color:var(--color-text);text-wrap:balance}
+
+/* Oferta */
+.offer{max-width:40rem;margin-inline:auto;background:var(--color-surface);border:1px solid var(--color-gold);border-radius:var(--radius);padding:clamp(24px,5vw,48px)}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-block:24px;padding-block:20px;border-block:1px solid var(--color-border-strong);font:600 1.75rem/1.2 var(--font-heading)}
+.offer .action{max-width:none}
+.guar{margin-top:20px}
+.ready{margin-top:24px;padding-top:20px;border-top:1px solid var(--color-border-strong);font-size:1rem}
+.ready a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-text);text-underline-offset:4px}
+
+/* FAQ */
+details{border-top:1px solid var(--color-border-strong)}
+details:last-child{border-bottom:1px solid var(--color-border-strong)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding-block:14px;font-weight:650;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;flex:none;color:var(--color-gold);transition:transform .2s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding-bottom:22px;color:var(--color-text-muted)}
+
+footer{border-top:1px solid var(--color-border);padding-block:32px 48px;font-size:1rem;color:var(--color-text-muted)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (min-width:800px){
+  .hero{grid-template-columns:1.2fr .8fr;gap:48px;padding-top:40px}
+  .hero-copy{align-self:center;padding-bottom:40px}
+  .portrait img{width:min(88%,23rem)}
+  .split{grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  .pieces,.previews{grid-template-columns:repeat(3,1fr)}
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .pains li,.pains li:first-child{border-top:1px solid var(--color-gold);padding:22px 0 0}
+  .three{grid-template-columns:1.3fr 1fr 1fr;gap:48px;align-items:start}
+  .urge .shell{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+}
+@media (max-width:799px){.urge .action{margin-top:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Ícones (traço único, decorativos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.7h18M9.5 4v16"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.5 1.5L8 5M4 12.5L5.500 14 8 11M4 18.500 5.500 20 8 17M12 6.500h8M12 12.500h8M12 18.500h8"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<p class="previa">PRÉVIA: amarelo = falta decidir</p>
+
+<header class="shell top">
+  <img src="/plano-de-largada/assets/marca.webp" width="280" height="235" alt="">
+  <span>Acesse o Capital</span>
+</header>
+
+<main id="conteudo">
+
+<!-- 1 e 2. Headline e mecanismo -->
+<section class="shell hero" aria-labelledby="t-hero">
+  <div class="hero-copy">
+    <h1 id="t-hero">Sair do aluguel é jogada. <em>Monte a sua antes de começar.</em></h1>
+    <p class="lead">Uma aula gravada, uma planilha de orçamento e um checklist do que preparar. Tudo para você sair da dúvida e ter uma ordem de jogadas.</p>
+    <div class="action">
+      <a class="btn" href="#oferta">Quero montar meu Plano de Largada</a>
+      <p class="trust">Pagamento por Pix, pela OpenPix (Woovi). Acesso depois da compra.</p>
+    </div>
+    <p class="with muted">Com a Jéssica, consultora Porto de consórcio.</p>
+  </div>
+  <figure class="portrait">
+    <img src="/plano-de-largada/assets/jessica-retrato.webp" width="640" height="811" alt="Jéssica Souza sorrindo, com crachá da Porto" fetchpriority="high">
+    <figcaption><strong>Jéssica Souza</strong>Consultora Porto de consórcio</figcaption>
+  </figure>
+</section>
+
+<!-- 3. Dores -->
+<section class="raised sec" aria-label="Se você paga aluguel">
+  <ul class="shell pains">
+    <li>Todo mês o aluguel sai da conta e você sente que está pagando pela casa de outra pessoa.</li>
+    <li>Você até quer o primeiro imóvel, mas ninguém te mostrou por onde começar. Cada conversa traz uma resposta diferente.</li>
+    <li>Você ouve "junta primeiro, depois a gente vê" e não sabe quanto, nem o que "juntar" quer dizer.</li>
+  </ul>
+</section>
+
+<!-- 4. Vantagens -->
+<section class="sec" aria-labelledby="t-vant">
+  <div class="shell split">
+    <div>
+      <svg class="bars" viewBox="0 0 240 130" aria-hidden="true">
+        <g fill="#e3b25c"><path opacity=".45" d="M0 126 24 88h44L44 126z"/><path opacity=".7" d="M72 126 120 50h44l-48 76z"/><path d="M144 126 220 6h20v62l-36 58z"/></g>
+      </svg>
+      <h2 id="t-vant" style="margin-top:28px">Saber qual é o primeiro passo, e o segundo, <em>e o terceiro.</em></h2>
+    </div>
+    <ul class="ticks">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Chegar numa conversa sobre consórcio já sabendo o que perguntar.</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ter o orçamento no papel, em vez de na cabeça.</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Saber o que preparar antes: reserva, nome limpo e renda.</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sair do "um dia eu vejo isso" e ter um plano com ordem.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 e 6. Oportunidade e raiz do problema -->
+<div class="cream">
+  <section class="shell sec split" aria-labelledby="t-ctx">
+    <h2 id="t-ctx">Muita gente acha que o consórcio é só para quem já está com tudo pronto. <em>Não precisa ser assim.</em></h2>
+    <div class="stack read">
+      <p>Existe um jeito de organizar os passos: onde começar, o que vem depois, o que preparar enquanto isso. É isso que muda a conversa.</p>
+      <p>Quem chega com plano conversa melhor com a consultora e decide com mais calma.</p>
+    </div>
+  </section>
+  <section class="shell split" style="border-top:1px solid var(--color-cream-line);padding-block:var(--gap-section)" aria-labelledby="t-raiz">
+    <h2 id="t-raiz">O problema não é você.</h2>
+    <div class="stack read">
+      <p>Quase todo conteúdo sobre sair do aluguel mostra o final: "a casa própria". Quase ninguém mostra a ordem das jogadas.</p>
+      <p>Sem ordem, a pessoa trava. Ou espera o dia perfeito, ou entra sem se preparar. Nos dois casos, o aluguel continua saindo.</p>
+    </div>
+  </section>
+</div>
+
+<!-- 7. Como a solução resolve -->
+<section class="shell sec" aria-labelledby="t-sol">
+  <p class="read">O Plano de Largada pega a estratégia que a Jéssica e o Felipe montaram e abre o raciocínio para você montar a sua.</p>
+  <h2 id="t-sol" style="margin-top:20px;max-width:18em">É um <em>plano em jogadas</em>, não uma fórmula pronta:</h2>
+  <div class="pieces">
+    <div class="piece"><svg aria-hidden="true"><use href="#i-play"/></svg><p><strong>A aula</strong> mostra a lógica do plano deles, passo a passo.</p><span class="pend">PENDENTE: gravar a aula, duração e tópicos</span></div>
+    <div class="piece"><svg aria-hidden="true"><use href="#i-sheet"/></svg><p><strong>A planilha de orçamento</strong> organiza o que entra, o que sai e o que dá para direcionar.</p><span class="pend">PENDENTE: planilha em construção</span></div>
+    <div class="piece"><svg aria-hidden="true"><use href="#i-list"/></svg><p><strong>O checklist</strong> lista o que preparar antes: reserva, nome limpo e renda.</p><span class="pend">PENDENTE: checklist em construção</span></div>
+  </div>
+  <p style="margin-top:28px;font:600 1.5rem/1.3 var(--font-heading)">Você sai com ordem, não com promessa.</p>
+</section>
+
+<!-- 8. Intenções -->
+<section class="cream" aria-labelledby="t-quem">
+  <div class="shell sec split">
+    <div>
+      <h2 id="t-quem">Quem fala aqui é a Jéssica, consultora Porto de consórcio de imóvel e veículo.</h2>
+      <div class="sign"><img src="/plano-de-largada/assets/jessica-avatar.webp" width="240" height="240" alt="" loading="lazy"><p><strong>Jéssica Souza</strong>Acesse o Capital</p></div>
+    </div>
+    <div class="stack read">
+      <p>Ela e o Felipe pagam aluguel hoje. Querem construir o primeiro imóvel deles. E montaram um plano para isso.</p>
+      <p>Eles ainda estão no caminho. Por isso a aula não vende um final feliz. Mostra o raciocínio, com a honestidade de quem está fazendo.</p>
+      <p>Se você estiver em outro ponto, sem problema. A ideia é te dar mapa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Inimigo comum -->
+<section class="shell sec split" aria-labelledby="t-ini">
+  <h2 id="t-ini">"Junta dinheiro por anos e um dia você compra."</h2>
+  <div class="stack read">
+    <p>Esse conselho vago faz muita gente esperar e não sair do lugar. Ele não diz quanto, nem para quê, nem em que ordem.</p>
+    <p>O inimigo não é você. <strong>É a falta de um plano com ordem.</strong></p>
+  </div>
+</section>
+
+<!-- 10. Custo da inação -->
+<section class="raised" aria-labelledby="t-custo">
+  <div class="shell sec split">
+    <div>
+      <h2 id="t-custo" style="margin-bottom:28px">Mais um ano sem plano são mais <em>12 meses de aluguel</em> saindo da conta.</h2>
+      <div class="months" aria-hidden="true"><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></i></div>
+    </div>
+    <div class="stack read">
+      <p>Enquanto isso, o "um dia eu começo" continua no mesmo lugar. Daqui a um tempo, a dúvida é a mesma de hoje.</p>
+      <p>Não precisa ter tudo pronto para começar a organizar. Mas sem começar, nada se organiza sozinho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. O outro lado -->
+<section class="shell sec split" aria-labelledby="t-lado">
+  <h2 id="t-lado">Imagine abrir uma planilha e ver o seu orçamento claro.</h2>
+  <div class="stack read">
+    <p>Ter um checklist com o que falta e o que já está certo. Saber a ordem das jogadas.</p>
+    <p>Quando a hora de falar com uma consultora chegar, você não chega perdido. Chega com plano.</p>
+    <p>Sair do aluguel continua sendo uma decisão grande. Com plano, ela pesa menos.</p>
+  </div>
+</section>
+
+<!-- 12. Prova visual -->
+<section class="raised sec" aria-labelledby="t-prova">
+  <div class="shell">
+    <h2 id="t-prova">Veja o que você recebe:</h2>
+    <!-- Trocar cada .frame pela imagem real, com width, height e loading="lazy" -->
+    <div class="previews">
+      <div><div class="frame"><svg aria-hidden="true"><use href="#i-sheet"/></svg><span class="pend">PENDENTE: print da planilha</span></div><p>Prévia da planilha de orçamento.</p></div>
+      <div><div class="frame"><svg aria-hidden="true"><use href="#i-list"/></svg><span class="pend">PENDENTE: print do checklist</span></div><p>Prévia do checklist: reserva, nome limpo, renda.</p></div>
+      <div><div class="frame"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="pend">PENDENTE: gravação da aula</span></div><p>Trecho ou capa da aula gravada.</p></div>
+    </div>
+    <div class="action"><a class="btn alt" href="#oferta">Quero ver o plano por dentro</a></div>
+  </div>
+</section>
+
+<!-- 13. Urgência -->
+<section class="urge sec" aria-labelledby="t-urg">
+  <div class="shell">
+    <div>
+      <h2 id="t-urg">O aluguel segue saindo todo mês.</h2>
+      <p style="margin-top:14px">Quanto antes você tem a ordem, antes começa a organizar.</p>
+    </div>
+    <div class="action"><a class="btn" href="#oferta">Quero começar meu plano agora</a></div>
+  </div>
+</section>
+
+<!-- 14. As 3 partes -->
+<section class="shell sec three" aria-label="O que tem no plano">
+  <h2 class="q">Por que a ordem dos passos muda tudo?</h2>
+  <p>O pacote tem 3 peças: aula, planilha de orçamento e checklist. O checklist cobre 3 pontos de preparação: reserva, nome limpo e renda. Cada um vira uma etapa no seu plano.</p>
+  <p>O que vem depois do primeiro passo é a parte que muda o jogo. Ela está na aula, na ordem em que a gente pensou.</p>
+</section>
+
+<!-- 15. Oferta -->
+<section class="shell sec" id="oferta" aria-labelledby="t-oferta">
+  <div class="offer">
+    <h2 id="t-oferta">Plano de Largada</h2>
+    <p style="margin-top:12px">Aula gravada + planilha de orçamento + checklist.</p>
+    <p class="price">Por R$ 37</p>
+    <div class="action">
+      <!-- LINK DE PAGAMENTO: trocar só este href pela URL https da OpenPix (Woovi) -->
+      <a class="btn" id="checkout" href="#checkout-pendente">Quero meu Plano de Largada <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="trust">Pagamento por Pix, pela OpenPix (Woovi). <span class="pend">PENDENTE: como a entrega chega</span></p>
+      <p style="margin-top:10px"><span class="pend" id="checkout-pendente" tabindex="-1">PENDENTE: link de pagamento da OpenPix. O botão ainda não leva a lugar nenhum.</span></p>
+    </div>
+    <p class="guar"><strong>Garantia:</strong> direito de arrependimento de 7 dias a partir do recebimento do acesso, como prevê a lei.</p>
+    <p class="ready muted">Já está pronto para conversar?<br>
+      <!-- LINK DO WHATSAPP: único lugar -->
+      <a id="whatsapp" href="https://wa.me/556131992455?text=Oi%2C%20J%C3%A9ssica!%20Quero%20falar%20sobre%20o%20Plano%20de%20Largada.">Quero falar com a Jéssica no WhatsApp.</a></p>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section class="raised sec" aria-labelledby="t-faq">
+  <div class="shell split">
+    <h2 id="t-faq">Perguntas frequentes</h2>
+    <div>
+      <details><summary>O que eu recebo?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Uma aula gravada, uma planilha de orçamento e um checklist do que preparar. <span class="pend">PENDENTE: formato e tempo de aula</span></p></details>
+      <details><summary>Preciso já ter dinheiro guardado para começar o plano?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. O checklist mostra o que preparar antes, como reserva, nome limpo e renda. Você descobre onde está e o que falta.</p></details>
+      <details><summary>Isso garante que vou ser contemplado no consórcio?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. Ninguém garante contemplação, data ou aprovação. O que o plano faz é te dar ordem e preparo.</p></details>
+      <details><summary>É a mesma estratégia que a Jéssica e o Felipe estão usando?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Você vê o raciocínio do plano deles, que eles ainda estão colocando em prática, e adapta ao seu caso. É um plano, não um resultado pronto.</p></details>
+      <details><summary>E se eu não gostar?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Você pode desistir em até 7 dias a partir do recebimento do acesso, pelo direito de arrependimento previsto em lei, e receber de volta o que pagou.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="shell stack">
+    <p>Acesse o Capital · <span class="pend">PENDENTE: quem recebe o pagamento</span></p>
+    <p class="read">Consórcio não tem garantia de contemplação nem de data. O Plano de Largada é conteúdo educativo: não é oferta de crédito, não garante aprovação nem contemplação. Condições do consórcio seguem as regras da administradora (Porto).</p>
+    <p><a href="https://acesseocapital.com.br/privacidade">Política de privacidade</a> · <a href="https://acesseocapital.com.br/termos">Termos de uso</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var checkout = document.getElementById('checkout');
+  var pronto = /^https:\/\//.test(checkout.getAttribute('href'));
+  if (!pronto) return; // sem link real não há checkout, então não há evento
+  // Leva as UTMs da campanha para o link da OpenPix
+  var url = new URL(checkout.href);
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    if (/^utm_/.test(k) && !url.searchParams.has(k)) url.searchParams.set(k, v);
+  });
+  checkout.href = url.toString();
+  checkout.addEventListener('click', function () {
+    if (window.fbq) fbq('track', 'InitiateCheckout', {content_name: 'Plano de Largada'});
+  });
+})();
+</script>
+</body>
+</html>

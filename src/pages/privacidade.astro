@@ -1,30 +1,70 @@
 ---
-import Base from '../layouts/Base.astro';
+import Doc from '../layouts/Doc.astro';
 ---
-<Base title="Política de privacidade | Acesse o Capital" description="Como a Acesse o Capital usa os dados enviados na simulação." path="/privacidade">
-  <main id="conteudo" class="doc">
-    <a href="/simule" class="back">← Voltar para a simulação</a>
-    <h1>Política de privacidade</h1>
-    <p>Esta política explica como usamos os dados que você envia na simulação em acesseocapital.com.br.</p>
+<Doc
+  title="Política de privacidade | Acesse o Capital"
+  heading="Política de privacidade"
+  description="Quais dados a Acesse o Capital coleta no site, no teste, no agendamento e nas compras, e como você controla isso."
+  path="/privacidade"
+  updated="18 de dezembro de 2026"
+>
+  <p>Aqui explicamos, em linguagem simples, quais dados seus usamos no site acesseocapital.com.br, no teste de perfil (quiz), no WhatsApp, no agendamento e na compra de materiais. Seguimos a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
 
-    <h2>Quais dados coletamos</h2>
-    <p>As respostas da simulação (objetivo, valor de crédito, parcela, lance, prazo e disponibilidade), seu nome, WhatsApp e e-mail, e a origem da visita (por exemplo, o anúncio ou a rede social de onde você veio).</p>
+  <h2>1. Quem cuida dos seus dados</h2>
+  <p><strong>Jéssica Souza</strong>, da Acesse o Capital, é a responsável pelos dados. Para qualquer pedido ou dúvida: WhatsApp <a href="https://wa.me/556131992455">(61)&nbsp;3199&#8209;2455</a>.</p>
 
-    <h2>Para que usamos</h2>
-    <p>Para preparar a sua simulação de consórcio e crédito, marcar a conversa com a Jéssica Souza e falar com você pelo WhatsApp ou e-mail sobre essa simulação.</p>
+  <h2>2. Quais dados coletamos</h2>
+  <ul>
+    <li><strong>No teste de perfil (quiz):</strong> as suas respostas, como objetivo, faixa de investimento, bens, reserva, FGTS e, no crédito com garantia, tipo e valor aproximado do imóvel e tipo de renda. Esse teste não pede nome, telefone nem CPF. Ele gera um código.</li>
+    <li><strong>No WhatsApp:</strong> quando você manda a mensagem, recebemos o seu número, o nome do seu perfil, o que você escrever e o código do teste, que liga a conversa às suas respostas.</li>
+    <li><strong>Na simulação do site:</strong> as suas respostas, nome, WhatsApp e e-mail. Recebemos esses dados quando você toca em "Ver horários", mesmo que não marque a conversa, para podermos responder ao seu pedido.</li>
+    <li><strong>No agendamento:</strong> nome, WhatsApp, e-mail e horário escolhido. Se você levar alguém, o nome e o e-mail dessa pessoa, se informar. Combine com ela antes: a Jéssica usa esse e-mail só para mandar o link da conversa.</li>
+    <li><strong>Na compra de um material:</strong> os dados necessários para o Pix e para entregar o acesso. Não recebemos a senha nem os dados de acesso do seu banco.</li>
+    <li><strong>Na navegação:</strong> de onde você veio (anúncio ou rede social), páginas abertas, cliques, tipo de aparelho e endereço IP.</li>
+  </ul>
 
-    <h2>Com quem compartilhamos</h2>
-    <p>Os dados ficam no sistema de atendimento da Acesse o Capital e na agenda usada para marcar a conversa (Cal.com). Não vendemos seus dados. Se você contratar, os dados necessários vão para a administradora do consórcio ou instituição do crédito escolhido.</p>
+  <h2>3. Para que usamos</h2>
+  <ul>
+    <li>Mostrar o resultado do teste, preparar a simulação, marcar a conversa e responder você. Fazemos isso porque você pediu o atendimento.</li>
+    <li>Entregar a compra, devolver o dinheiro quando for o caso e cumprir obrigações da lei.</li>
+    <li>Medir os anúncios, melhorar o site e evitar fraude, por interesse legítimo, sem passar por cima dos seus direitos.</li>
+    <li>Enviar novidades pelo WhatsApp ou e-mail, só se você aceitar. Para parar, é só responder "sair".</li>
+  </ul>
 
-    <h2>Seus direitos</h2>
-    <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo mesmo WhatsApp em que for atendido. Atendemos conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
-  </main>
-</Base>
+  <h2>4. Cookies e Pixel da Meta</h2>
+  <p>Usamos o <strong>Pixel da Meta</strong>, a empresa do Instagram, Facebook e WhatsApp, só em dois lugares:</p>
+  <ul>
+    <li><strong>No teste de perfil</strong>, em quiz.acesseocapital.com.br: registra quando você abre o teste, termina e toca no botão do WhatsApp.</li>
+    <li><strong>Na página do Plano de Largada</strong>, em acesseocapital.com.br/plano-de-largada: registra quando você abre a página e, quando o pagamento estiver disponível, quando toca no botão de compra.</li>
+  </ul>
+  <p>As outras páginas do site, como a página inicial, a simulação, o agendamento, estes termos e esta política, não carregam o Pixel.</p>
+  <p>O Pixel usa cookies. Com ele, sabemos quais anúncios funcionam e podemos mostrar anúncios para quem já nos visitou. Configuramos o Pixel para enviar só a ação e o tipo de produto de interesse, como "consórcio imóvel". Não enviamos as suas respostas, o valor do seu imóvel, o seu nome nem o seu telefone.</p>
+  <p>O teste também guarda a conversa no navegador para funcionar. Você pode apagar ou bloquear cookies no navegador e ajustar os anúncios nas configurações da sua conta do Instagram ou Facebook. O site continua funcionando.</p>
 
-<style>
-  .doc { width: 100%; max-width: 42rem; margin: 0 auto; padding: var(--space-6) 20px; display: grid; gap: var(--space-4); }
-  .doc h1 { font-size: var(--text-2xl); }
-  .doc h2 { font-size: var(--text-lg); margin-top: var(--space-4); color: var(--color-gold); }
-  .doc p { color: var(--color-text-muted); }
-  .back { font-size: var(--text-sm); }
-</style>
+  <h2>5. Com quem compartilhamos</h2>
+  <p>Não vendemos os seus dados. Eles passam só por quem ajuda o serviço a funcionar:</p>
+  <ul>
+    <li>o nosso sistema de atendimento, e as empresas que hospedam o site e o teste;</li>
+    <li>a Meta, pelo WhatsApp e pelo Pixel;</li>
+    <li>o Cal.com e o Google Meet, para marcar e fazer a conversa;</li>
+    <li>a OpenPix (Woovi), para processar o Pix;</li>
+    <li>a administradora do consórcio ou a instituição de crédito, se você decidir seguir com uma proposta;</li>
+    <li>autoridades, quando a lei obrigar.</li>
+  </ul>
+  <p>Algumas dessas empresas guardam dados fora do Brasil, com as proteções que a lei exige.</p>
+
+  <h2>6. Por quanto tempo guardamos</h2>
+  <p>Enquanto durar o atendimento e fizer sentido para o seu pedido. Depois, apagamos ou guardamos só o que a lei exige, como registros de compra. Se você pedir para apagar antes, apagamos o que não formos obrigados a manter.</p>
+
+  <h2>7. Seus direitos</h2>
+  <p>Você pode, a qualquer momento e de graça, pedir para saber quais dados temos, receber uma cópia, corrigir, apagar, parar de receber mensagens, retirar uma autorização ou se opor a um uso. Peça pelo WhatsApp acima. Podemos confirmar a sua identidade antes de responder. Se não ficar satisfeito, você pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+  <h2>8. Segurança</h2>
+  <p>Usamos conexão protegida e limitamos quem acessa os dados. Nenhum sistema é totalmente livre de risco. Se acontecer um problema sério com os seus dados, avisamos você e a ANPD. Nunca pedimos senha de banco nem código recebido por SMS.</p>
+
+  <h2>9. Menores de idade</h2>
+  <p>O site é para maiores de 18 anos. Se soubermos de dados enviados por um menor, apagamos.</p>
+
+  <h2>10. Mudanças</h2>
+  <p>Quando mudarmos algo importante, atualizamos esta página e a data no topo. Veja também os <a href="/termos">termos de uso</a>.</p>
+</Doc>

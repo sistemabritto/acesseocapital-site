@@ -1,4 +1,162 @@
 ---
-// A home definitiva entra quando chegar a copy do site. Até lá, a raiz leva ao /simule.
-return Astro.redirect('/simule');
+import Base from '../layouts/Base.astro';
+
+const steps = [
+  { title: 'Conte o que você quer conquistar', text: 'Informe o valor de crédito que procura, a parcela que cabe no seu mês e quando pretende usar o crédito.' },
+  { title: 'Escolha um horário', text: 'Depois de enviar suas respostas, marque uma conversa de 15 minutos com a Jéssica pelo Google Meet.' },
+  { title: 'Avalie as opções com a Jéssica', text: 'Tire dúvidas sobre parcelas, prazos e lance para decidir se o consórcio faz sentido para o seu objetivo.' },
+];
+
+const questions = [
+  { title: 'Preciso saber o valor exato da carta?', text: 'Pode começar com uma faixa de crédito. Informe também quanto cabe no seu orçamento mensal para orientar a conversa.' },
+  { title: 'Posso simular se ainda não sei se vou dar lance?', text: 'Sim. Se você ainda está avaliando, selecione “Quero entender” no formulário e leve sua dúvida para a conversa.' },
+  { title: 'Enviar o formulário já é contratar um consórcio?', text: 'O formulário serve para preparar a conversa. Você conhece as condições e decide depois se quer seguir.' },
+];
 ---
+
+<Base
+  title="Consórcio com orientação de Jéssica Souza | Acesse o Capital"
+  description="Simule seu consórcio para imóvel ou veículo e converse com Jéssica Souza. Avalie o crédito, a parcela e o prazo para o seu objetivo."
+>
+  <header class="home-header shell">
+    <a class="brand" href="/" aria-label="Acesse o Capital, início">
+      <img src="/marca.webp" width="280" height="235" alt="" />
+      <span>Acesse o Capital</span>
+    </a>
+    <a class="header-link" href="#como-funciona">Como funciona</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Consultoria em consórcio</p>
+        <h1 id="hero-title">Planeje sua conquista <em>parcela por parcela.</em></h1>
+        <p class="hero-lead">Quer morar, investir ou trocar de veículo? Avalie com a Jéssica qual valor de crédito e qual parcela fazem sentido para o seu orçamento.</p>
+        <div class="action">
+          <a class="btn" href="/simule">Quero simular meu consórcio <span aria-hidden="true">→</span></a>
+          <p class="trust">Simulação sem compromisso</p>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <img src="/jessica-retrato.webp" width="640" height="811" alt="Jéssica Souza com a mão no bolso" fetchpriority="high" />
+        <figcaption>
+          <strong>Jéssica Souza</strong>
+          <span>Consultora de consórcio e crédito Porto</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="process" id="como-funciona" aria-labelledby="process-title">
+      <div class="shell section-grid">
+        <div class="section-intro">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="process-title">Da ideia à simulação.</h2>
+          <p>Entenda o que cabe no seu orçamento antes de decidir.</p>
+        </div>
+        <ol class="steps">
+          {steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq shell section-grid" aria-labelledby="faq-title">
+      <div class="section-intro">
+        <h2 id="faq-title">Antes de simular</h2>
+      </div>
+      <div class="questions">
+        {questions.map((question) => (
+          <details>
+            <summary>{question.title}</summary>
+            <p>{question.text}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="closing shell" aria-labelledby="closing-title">
+      <h2 id="closing-title">Qual é a sua próxima conquista?</h2>
+      <div class="action">
+        <a class="btn" href="/simule">Quero simular meu consórcio <span aria-hidden="true">→</span></a>
+        <p class="trust">Responda ao formulário e escolha um horário.</p>
+      </div>
+      <a class="social" href="https://www.instagram.com/acesseocapital/">Acesse o Capital no Instagram <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .shell { width: min(100% - 40px, 70rem); margin-inline: auto; }
+  .home-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; border-bottom: 1px solid var(--color-border); }
+  .brand, .header-link, .social { min-height: 44px; display: inline-flex; align-items: center; }
+  .brand { color: var(--color-text); gap: 10px; text-decoration: none; font: 600 clamp(1.05rem, 4vw, 1.35rem)/1.1 var(--font-heading); }
+  .brand img { width: 39px; }
+  .header-link, .social { font-size: var(--text-sm); }
+  .header-link { color: var(--color-text-muted); white-space: nowrap; }
+
+  .hero { display: grid; gap: var(--space-3); padding-block-start: var(--space-5); }
+  .hero-copy { position: relative; z-index: 1; align-self: center; }
+  .eyebrow { color: var(--color-gold); font-size: .8125rem; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; }
+  h1 { margin-block: var(--space-4); font-size: clamp(2.45rem, 6vw, 5.2rem); line-height: .99; letter-spacing: -.045em; text-wrap: initial; }
+  h1 em { display: block; color: var(--color-gold); font-weight: 500; }
+  .hero-lead { max-width: 40ch; color: var(--color-text-muted); font-size: clamp(1.125rem, 1.8vw, 1.25rem); }
+  .action { width: min(100%, 23rem); margin-block-start: var(--space-5); }
+  .action .trust { margin-block-start: var(--space-2); }
+  .btn { padding-inline: 13px; }
+
+  .portrait { display: grid; align-self: end; justify-items: center; position: relative; isolation: isolate; margin: 0; }
+  .portrait::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4% 8% 46px;
+    border: 1px solid rgb(227 178 92 / .35);
+    border-radius: 50% 50% 0 0 / 43% 43% 0 0;
+    background: radial-gradient(ellipse at 50% 60%, #263d5e, var(--color-bg-raised) 78%);
+  }
+  .portrait img { width: min(80%, 15rem); align-self: end; translate: 11% 0; }
+  .portrait figcaption { position: relative; width: 100%; background: var(--color-bg-raised); border-top: 1px solid rgb(227 178 92 / .35); padding: 13px 16px 15px; text-align: center; }
+  .portrait strong, .portrait figcaption span { display: block; }
+  .portrait strong { font-family: var(--font-heading); font-size: 1.375rem; }
+  .portrait figcaption span { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  .process { background: var(--color-text); color: var(--color-on-gold); }
+  .section-grid { display: grid; gap: var(--space-6); padding-block: clamp(48px, 7vw, 96px); }
+  .section-intro h2, .closing h2 { font-size: clamp(2rem, 4.5vw, 3.65rem); text-wrap: initial; letter-spacing: -.03em; }
+  .process .eyebrow { color: #704615; margin-block-end: var(--space-3); }
+  .section-intro > p:last-child { max-width: 24ch; margin-block-start: var(--space-4); color: #354461; }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid #cbbfae; }
+  .steps li:last-child { border-bottom: 1px solid #cbbfae; }
+  .step-number { color: #704615; font-family: var(--font-heading); font-size: 1.5rem; line-height: 1; }
+  .steps h3 { font: 700 1.125rem/1.35 var(--font-body); }
+  .steps p { margin-block-start: var(--space-2); color: #354461; }
+
+  .faq { align-items: start; }
+  details { border-top: 1px solid var(--color-border-strong); }
+  details:last-child { border-bottom: 1px solid var(--color-border-strong); }
+  summary { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); color: var(--color-text); font-weight: 650; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+' / ''; color: var(--color-gold); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: '−' / ''; }
+  details p { color: var(--color-text-muted); padding-block-end: var(--space-5); }
+
+  .closing { display: grid; justify-items: center; background: var(--color-bg-raised); border: 1px solid var(--color-border); border-radius: var(--radius); text-align: center; padding: clamp(30px, 6vw, 72px) 15px; }
+  .closing h2 { text-wrap: balance; }
+  .social { gap: var(--space-2); margin-block-start: var(--space-4); }
+
+  @media (min-width: 48rem) {
+    .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-block-start: clamp(36px, 6vw, 88px); }
+    .hero-copy { padding-block-end: var(--space-8); }
+    .portrait img { width: min(86%, 26rem, max(17rem, calc(79svh - 124px))); }
+    .section-grid { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(32px, 7vw, 100px); }
+  }
+</style>
