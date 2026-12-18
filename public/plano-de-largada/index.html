@@ -146,24 +146,33 @@ h1 em{display:block}
 
 /* Simulador: tudo numa tela de celular */
 #simulador{scroll-margin-top:0;padding-block:20px 32px}
-.sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.sim label{display:block;font-size:1rem;font-weight:650;line-height:1.25;margin-bottom:5px}
-.field{display:flex;align-items:center;gap:5px;min-height:50px;padding:0 9px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface);font-weight:600}
-.field:focus-within{outline:3px solid var(--color-focus);outline-offset:2px}
-.field input{flex:1;width:100%;min-width:0;min-height:48px;border:0;background:none;color:var(--color-text);font:600 1.125rem/1.2 var(--font-body)}
-.field input:focus{outline:none}
-.field input::placeholder{color:var(--color-text-muted);opacity:.75}
-.hint{display:block;margin-top:4px;font-size:1rem;line-height:1.25;color:var(--color-text-muted)}
-.hint.err{color:var(--color-focus)}
+.sim{display:grid;gap:8px;margin-top:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0;padding:4px;min-width:0;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm)}
+.seg label{position:relative;display:block;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;padding:4px 6px;border-radius:7px;font-size:1rem;font-weight:650;line-height:1.15;text-align:center}
+.seg input:checked+span{background:var(--color-gold);color:var(--color-on-gold)}
+.seg input:focus-visible+span{outline:3px solid var(--color-focus);outline-offset:2px}
+.sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.25}
+.sl-top label{font-size:1rem;font-weight:650}
+.sl-top output{font:600 1.5rem/1.15 var(--font-heading);color:var(--color-text);white-space:nowrap}
+.sl-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.sl-row button{width:44px;height:44px;padding:0;border:1px solid var(--color-border-strong);border-radius:50%;background:var(--color-surface);color:var(--color-text);font:600 1.4rem/1 var(--font-body);cursor:pointer;touch-action:manipulation}
+.sl-row button:active{background:var(--color-border)}
+.sl input{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.sl input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--color-gold) var(--p),var(--color-border-strong) var(--p))}
+.sl input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--color-gold) var(--p),var(--color-border-strong) var(--p))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border:3px solid var(--color-bg);border-radius:50%;background:var(--color-gold);box-shadow:0 0 0 2px var(--color-gold)}
+.sl input::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border:3px solid var(--color-bg);border-radius:50%;background:var(--color-gold);box-shadow:0 0 0 2px var(--color-gold)}
+.sl.falta{border-radius:var(--radius-sm);outline:2px dashed var(--color-focus);outline-offset:4px}
 .out{margin-top:10px;display:grid;gap:8px}
 .out .carta{background:var(--color-surface);padding:11px 14px}
 .out .carta.on{border:2px solid var(--color-gold)}
 .out .parts b{font-size:1.125rem}
 .tag{font-size:1rem;color:var(--color-text-muted)}
 .ex .val,.ex b{color:var(--color-text-muted)}
-.parc{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--color-border);font-size:1rem;line-height:1.3}
-.parc b{color:var(--color-gold)!important}
 .sim-cta{margin-top:12px}
+.note.err{color:var(--color-focus);font-weight:650}
 .note{margin-top:6px;font-size:1rem;line-height:1.3;text-align:center;color:var(--color-text-muted)}
 #sim-whats,#cta-final{font-size:1rem;padding-inline:8px}
 .small{margin-top:10px;font-size:1rem;line-height:1.45}
@@ -207,7 +216,7 @@ details p{padding-bottom:16px;color:var(--color-text-muted)}
 footer{border-top:1px solid var(--color-border);padding-block:22px 32px;font-size:1rem;line-height:1.45;color:var(--color-text-muted)}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
-@media (max-width:359px){.sim{grid-template-columns:minmax(0,1fr)}.cmp{font-size:.9375rem}.cmp th,.cmp td{padding-inline:3px}}
+@media (max-width:359px){.cmp{font-size:.9375rem}.cmp th,.cmp td{padding-inline:3px}}
 @media (min-width:800px){
   .hero{grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:36px 44px}
   .split{grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
@@ -318,31 +327,34 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="split">
   <h2 id="t-sim">Veja um plano <em>dentro da sua realidade.</em></h2>
   <div>
-  <form class="sim" id="sim" novalidate onsubmit="return false">
-    <div><label for="sim-aluguel">Aluguel por semana</label>
-      <span class="field"><span aria-hidden="true">R$</span><input id="sim-aluguel" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="700" aria-describedby="h-aluguel"></span>
-      <span class="hint" id="h-aluguel">Sem combustível</span>
+  <form class="sim" id="sim" onsubmit="return false" autocomplete="off">
+    <fieldset class="seg"><legend class="sr">Como você se locomove hoje</legend>
+      <label><input type="radio" name="modo" value="aluguel" checked><span>Alugo um carro</span></label>
+      <label><input type="radio" name="modo" value="transporte"><span>Uso Uber ou ônibus</span></label>
+    </fieldset>
+    <div class="sl" id="b-gasto">
+      <div class="sl-top"><label for="sim-gasto" id="l-gasto">Aluguel por semana</label><output id="v-gasto" for="sim-gasto">R$ 700</output></div>
+      <div class="sl-row"><button type="button" data-para="gasto" data-passo="-1" aria-label="Diminuir gasto por semana">−</button><input type="range" id="sim-gasto" min="200" max="2500" step="50" value="700"><button type="button" data-para="gasto" data-passo="1" aria-label="Aumentar gasto por semana">+</button></div>
     </div>
-    <div><label for="sim-carro">Carro que você quer</label>
-      <span class="field"><span aria-hidden="true">R$</span><input id="sim-carro" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="56.000" aria-describedby="h-carro"></span>
-      <span class="hint" id="h-carro">Novo ou usado</span>
+    <div class="sl" id="b-carro">
+      <div class="sl-top"><label for="sim-carro">Carro que você quer</label><output id="v-carro" for="sim-carro">R$ 56.000</output></div>
+      <div class="sl-row"><button type="button" data-para="carro" data-passo="-1" aria-label="Diminuir valor do carro">−</button><input type="range" id="sim-carro" min="20000" max="250000" step="1000" value="56000"><button type="button" data-para="carro" data-passo="1" aria-label="Aumentar valor do carro">+</button></div>
     </div>
   </form>
   <p class="sr" id="sim-resumo" aria-live="polite"></p>
   <div class="out">
     <div class="carta" id="p-aluguel">
-      <div class="parts wide"><div>Aluguel em 1 ano <span class="tag" id="o-tag-a"></span><b id="o-ano">—</b></div><div>Em 2 anos<b id="o-2anos">—</b></div></div>
+      <div class="parts wide"><div><span id="o-rot">Aluguel</span> em 1 ano <span class="tag" id="o-tag-a"></span><b id="o-ano">—</b></div><div>Em 2 anos<b id="o-2anos">—</b></div></div>
     </div>
     <div class="carta on" id="p-carta">
       <div class="tot"><span><strong>Sua carta</strong> <span class="tag" id="o-tag"></span></span><span class="val" id="o-carta">—</span></div>
       <div class="bar" aria-hidden="true"><i></i><i></i></div>
       <div class="parts"><div>Vira oferta (30%)<b id="o-oferta">—</b></div><div>Fica para o carro<b id="o-sobra">—</b></div></div>
-      <p class="parc"><span>Próximo passo</span><b>achar o grupo ideal</b></p>
     </div>
   </div>
   <div class="sim-cta">
-    <a class="btn" id="sim-whats" href="https://wa.me/556131992455?text=Oi%2C%20J%C3%A9ssica!%20Vi%20o%20Plano%20de%20Largada%20no%20site.%0A%0AQual%20o%20pr%C3%B3ximo%20passo%3F">Descobrir minha estratégia ideal</a>
-    <p class="note">Abre o WhatsApp com a sua simulação.</p>
+    <a class="btn" id="sim-whats" href="#simulador">Descobrir minha estratégia ideal</a>
+    <p class="note" id="sim-nota" role="status">Abre o WhatsApp com a sua simulação.</p>
   </div>
   <p class="muted small">Simulação com 30% de entrada embutida. O percentual muda conforme o grupo.</p>
   </div></div>
@@ -423,109 +435,99 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   var EMBUTIDA = 0.30; // exemplo aprovado pelo Felipe; a regra real é do grupo
   var FONE = '556131992455';
   var $ = function (id) { return document.getElementById(id); };
-  var aluguel = $('sim-aluguel'), carro = $('sim-carro'), whats = $('sim-whats'), final = $('cta-final'), resumo = $('sim-resumo');
-  var campos = [
-    {el: aluguel, hint: $('h-aluguel'), min: 50, max: 10000,
-     ex: 700, txt: 'Sem combustível',
-     baixo: 'Confira: é o valor de 1 semana.',
-     alto: 'Confira: é o valor de 1 semana.'},
-    {el: carro, hint: $('h-carro'), min: 10000, max: 1000000,
-     ex: 56000, txt: 'Novo ou usado',
-     baixo: 'Digite o valor inteiro, como 56.000.',
-     alto: 'O limite é R$ 1 milhão.'}
-  ];
-  var brl = function (n) {
-    return n > 0 ? 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}) : '—';
+  var gasto = $('sim-gasto'), carro = $('sim-carro'), whats = $('sim-whats'), nota = $('sim-nota');
+  var NOTA = nota.textContent;
+  // Quem aluga e quem anda de Uber ou ônibus gasta em faixas diferentes; cada opção guarda o próprio valor
+  var MODOS = {
+    aluguel: {rotulo: 'Aluguel por semana', curto: 'Aluguel', min: 200, max: 2500, valor: 700, mexeu: false,
+      frase: function (v) { return 'Pago ' + v + ' por semana de aluguel do carro.'; }},
+    transporte: {rotulo: 'Gasto por semana', curto: 'Transporte', min: 50, max: 1500, valor: 300, mexeu: false,
+      frase: function (v) { return 'Gasto ' + v + ' por semana com Uber ou ônibus.'; }}
   };
-  // Lê no formato brasileiro: "75.500,90" vira 75500.9. Devolve NaN se tiver letra, sinal ou mais de 2 casas.
-  function ler(el) {
-    var v = el.value.trim().replace(/^R\$\s*/, '');
-    if (!v) return 0;
-    if (!/^\d{1,3}(\.\d{3})*(,\d{1,2})?$|^\d+(,\d{1,2})?$/.test(v)) return NaN;
-    var partes = v.replace(/\./g, '').split(',');
-    var cent = partes[1] ? parseInt((partes[1] + '0').slice(0, 2), 10) : 0;
-    return (parseInt(partes[0], 10) * 100 + cent) / 100;
+  var modo = MODOS.aluguel, mexeuCarro = false;
+  var brl = function (n) { return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits: 2}); };
+  // No fim da régua o valor real pode ser maior
+  var valor = function (el) { return brl(+el.value) + (el.value === el.max ? ' ou mais' : ''); };
+  function pintar(el, saida) {
+    el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+    el.setAttribute('aria-valuetext', valor(el));
+    saida.textContent = brl(+el.value) + (el.value === el.max ? '+' : '');
   }
-  function validar(c) {
-    var n = ler(c.el), erro = '';
-    if (isNaN(n)) erro = 'Só números, como ' + (c.el === carro ? '56.000' : '700') + '.';
-    else if (c.el.value.trim() && n < c.min) erro = c.baixo;
-    else if (n > c.max) erro = c.alto;
-    c.hint.textContent = erro || c.txt;
-    c.hint.className = erro ? 'hint err' : 'hint';
-    if (erro) c.el.setAttribute('aria-invalid', 'true'); else c.el.removeAttribute('aria-invalid');
-    return erro || isNaN(n) ? 0 : n;
-  }
-  var ultimo = {};
   function calc() {
-    var a = validar(campos[0]), c = validar(campos[1]);
-    // Campo vazio mostra o exemplo, apagado; só a conta da pessoa vai para o WhatsApp
-    var exA = !aluguel.value.trim(), exC = !carro.value.trim();
-    var va = exA ? campos[0].ex : a, vc = exC ? campos[1].ex : c;
-    // Centavos: conta em centavos inteiros para não perder nada
-    var ano = Math.round(va * 100 * 52) / 100, dois = Math.round(va * 100 * 104) / 100;
-    var carta = vc ? Math.ceil(Math.round(vc * 100) / Math.round((1 - EMBUTIDA) * 100000)) * 1000 : 0;
-    var oferta = Math.round(carta * EMBUTIDA * 100) / 100, sobra = carta - oferta;
-    $('o-ano').textContent = brl(ano);
-    $('o-2anos').textContent = brl(dois);
+    var g = +gasto.value, c = +carro.value;
+    var carta = Math.ceil(Math.round(c / (1 - EMBUTIDA)) / 1000) * 1000;
+    var oferta = Math.round(carta * EMBUTIDA), sobra = carta - oferta;
+    pintar(gasto, $('v-gasto')); pintar(carro, $('v-carro'));
+    $('o-ano').textContent = brl(g * 52);
+    $('o-2anos').textContent = brl(g * 104);
     $('o-carta').textContent = brl(carta);
     $('o-oferta').textContent = brl(oferta);
     $('o-sobra').textContent = brl(sobra);
-    $('p-aluguel').classList.toggle('ex', exA);
-    $('p-carta').classList.toggle('ex', exC);
-    $('o-tag-a').textContent = exA ? '(exemplo)' : '';
-    $('o-tag').textContent = exC ? '(exemplo)' : '';
-    var msg = [
+    // Valor em que a pessoa não mexeu aparece como exemplo e não vai para o WhatsApp
+    $('p-aluguel').classList.toggle('ex', !modo.mexeu);
+    $('p-carta').classList.toggle('ex', !mexeuCarro);
+    $('o-tag-a').textContent = modo.mexeu ? '' : '(exemplo)';
+    $('o-tag').textContent = mexeuCarro ? '' : '(exemplo)';
+    whats.href = modo.mexeu && mexeuCarro ? 'https://wa.me/' + FONE + '?text=' + encodeURIComponent([
       'Oi, Jéssica! Fiz a simulação do Plano de Largada no site.',
       '',
-      'Pago ' + brl(a) + ' por semana de aluguel do carro.',
-      'Quero um carro de ' + brl(c) + '.',
+      modo.frase(valor(gasto)),
+      'Quero um carro de ' + valor(carro) + '.',
       '',
       'Na simulação, usei 30% de entrada embutida numa carta de ' + brl(carta) + ' para obter ' + brl(sobra) + ' para o carro.',
       '',
       'Quero descobrir a estratégia ideal para mim. Qual o próximo passo?'
-    ].join('\n');
-    // Os dois botões só viram WhatsApp com a conta completa; antes disso levam ao simulador
-    whats.href = a && c ? 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(msg) : '#simulador';
-    final.href = a && c ? whats.href : '#simulador';
-    ultimo = {a: a, ano: ano, c: c, carta: carta, sobra: sobra};
+    ].join('\n')) : '#simulador';
   }
-  // Leitor de tela: um resumo curto só ao sair do campo, não a cada tecla
-  function anunciar() {
-    var t = [];
-    if (ultimo.a) t.push('Aluguel em 1 ano: ' + brl(ultimo.ano) + '.');
-    if (ultimo.c) t.push('Carta estimada: ' + brl(ultimo.carta) + '. Sobra para o carro: ' + brl(ultimo.sobra) + '.');
-    resumo.textContent = t.join(' ');
+  function limpar() {
+    $('b-gasto').classList.remove('falta'); $('b-carro').classList.remove('falta');
+    nota.className = 'note'; if (nota.textContent !== NOTA) nota.textContent = NOTA;
   }
-  campos.forEach(function (c) {
-    c.el.addEventListener('input', calc);
-    c.el.addEventListener('blur', function () {
-      var n = ler(c.el);
-      if (n > 0) c.el.value = n.toLocaleString('pt-BR', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
-      calc(); anunciar();
+  function mexeu(el) {
+    if (el === gasto) { modo.mexeu = true; modo.valor = +gasto.value; } else mexeuCarro = true;
+    limpar(); calc();
+  }
+  [gasto, carro].forEach(function (el) {
+    el.addEventListener('input', function () { mexeu(el); });
+    // Tocar na bolinha sem arrastar confirma o valor que já está ali
+    el.addEventListener('click', function () { mexeu(el); });
+    el.addEventListener('change', function () {
+      $('sim-resumo').textContent = el === gasto ? modo.curto + ' em 1 ano: ' + $('o-ano').textContent + '.'
+        : 'Carta estimada: ' + $('o-carta').textContent + '. Fica para o carro: ' + $('o-sobra').textContent + '.';
     });
   });
-  calc();
-  // Conta como contato no Pixel, sem nenhum valor digitado
-  function contato(nome) {
-    if (window.fbq) fbq('track', 'Contact', {content_name: nome});
-  }
-  // Sem a conta completa, leva ao campo que falta em vez de abrir um WhatsApp vazio
-  whats.addEventListener('click', function (e) {
-    calc();
-    var falta = !ultimo.a ? campos[0] : !ultimo.c ? campos[1] : null;
-    if (!falta) return contato('Simulador Plano de Largada');
-    e.preventDefault();
-    if (!falta.el.hasAttribute('aria-invalid')) {
-      falta.hint.textContent = 'Preencha este valor.';
-      falta.hint.className = 'hint err';
-      falta.el.setAttribute('aria-invalid', 'true');
-    }
-    falta.el.focus();
+  document.querySelectorAll('.sl-row button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = $('sim-' + b.dataset.para);
+      if (b.dataset.passo > 0) el.stepUp(); else el.stepDown();
+      mexeu(el); el.dispatchEvent(new Event('change'));
+    });
   });
-  final.addEventListener('click', function () {
-    calc();
-    if (ultimo.a && ultimo.c) contato('Simulador Plano de Largada');
+  function trocar(nome) {
+    modo = MODOS[nome];
+    gasto.min = modo.min; gasto.max = modo.max; gasto.value = modo.valor;
+    $('l-gasto').textContent = modo.rotulo; $('o-rot').textContent = modo.curto;
+    limpar(); calc();
+  }
+  document.querySelectorAll('[name=modo]').forEach(function (m) {
+    m.addEventListener('change', function () { trocar(m.value); });
+  });
+  trocar(document.querySelector('[name=modo]:checked').value);
+  // Único botão que abre o WhatsApp, e só com os dois valores da pessoa
+  whats.addEventListener('click', function (e) {
+    if (modo.mexeu && mexeuCarro) {
+      // Conta como contato no Pixel, sem nenhum valor
+      if (window.fbq) fbq('track', 'Contact', {content_name: 'Simulador Plano de Largada'});
+      return;
+    }
+    e.preventDefault();
+    $('b-gasto').classList.toggle('falta', !modo.mexeu);
+    $('b-carro').classList.toggle('falta', !mexeuCarro);
+    nota.className = 'note err';
+    nota.textContent = !modo.mexeu && !mexeuCarro ? 'Antes de mandar, ajuste os dois valores para a sua realidade.'
+      : modo.mexeu ? 'Falta o valor do carro que você quer.' : (modo === MODOS.aluguel ? 'Falta o valor do aluguel por semana.' : 'Falta quanto você gasta por semana.');
+    (modo.mexeu ? carro : gasto).focus({preventScroll: true});
+    $('sim').scrollIntoView({block: 'nearest'});
   });
 })();
 </script>
