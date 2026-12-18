@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plano de Largada | Acesse o Capital</title>
-<meta name="description" content="Para quem roda de app e quer trocar o aluguel do carro por um carro seu. Faça a sua conta grátis e receba a parcela da Jéssica, consultora Porto de consórcio, no WhatsApp.">
+<meta name="description" content="Para quem roda de app e quer trocar o aluguel do carro por um carro seu. Descubra a estratégia ideal para você com a Jéssica, consultora Porto de consórcio.">
 <!-- Fora do Google até o Felipe liberar -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#01122c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Plano de Largada | Acesse o Capital">
-<meta property="og:description" content="Para quem roda de app e quer trocar o aluguel do carro por um carro seu. Faça a sua conta grátis e receba a parcela da Jéssica, consultora Porto de consórcio, no WhatsApp.">
+<meta property="og:description" content="Para quem roda de app e quer trocar o aluguel do carro por um carro seu. Descubra a estratégia ideal para você com a Jéssica, consultora Porto de consórcio.">
 <link rel="icon" href="/plano-de-largada/assets/favicon.png" type="image/png">
 
 <!-- Meta Pixel: só carrega em acesseocapital.com.br (com ou sem www); nunca em prévia.
@@ -44,18 +44,18 @@ fbq('track', 'ViewContent', {content_name: 'Plano de Largada', content_category:
   --font-heading:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,ui-serif,serif;
   --font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --radius:14px;--radius-sm:10px;--ease:cubic-bezier(.2,.7,.2,1);
-  --gap-section:clamp(56px,8vw,104px);
+  --gap-section:clamp(34px,5.5vw,76px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 1.125rem/1.55 var(--font-body)}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 1.125rem/1.5 var(--font-body)}
 h1,h2,h3,p,ul,figure,blockquote{margin:0}
 ul{padding:0;list-style:none}
 img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:inherit}
 h1,h2{font-family:var(--font-heading);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(1.85rem,1.3rem + 2.4vw,3.1rem);line-height:1.1}
+h2{font-size:clamp(1.6rem,1.2rem + 1.7vw,2.6rem);line-height:1.12}
 h3{font:700 1.2rem/1.35 var(--font-body)}
 em{font-style:normal;color:var(--color-gold)}
 :focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;border-radius:4px}
@@ -65,7 +65,8 @@ em{font-style:normal;color:var(--color-gold)}
 .stack>*+*{margin-top:1rem}
 .muted{color:var(--color-text-muted)}
 .read{max-width:38rem}
-.split{display:grid;gap:28px}
+.split{display:grid;gap:14px}
+.split .cmp,.split .cars,.split .stairs,.split .sim{margin-top:0}
 .cream{background:var(--color-text);color:var(--color-on-gold)}
 .cream em{color:var(--color-cream-gold)}
 .cream :focus-visible{outline-color:var(--color-cream-gold)}
@@ -73,116 +74,152 @@ em{font-style:normal;color:var(--color-gold)}
 .skip:focus{left:8px;top:8px}
 
 /* Botão e link */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;width:100%;padding:14px 18px;border-radius:var(--radius-sm);background:var(--color-gold);color:var(--color-on-gold);font-weight:700;font-size:1.125rem;line-height:1.25;text-align:center;text-wrap:balance;text-decoration:none;transition:transform .12s var(--ease),background-color .12s var(--ease);touch-action:manipulation}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;width:100%;padding:12px 14px;border-radius:var(--radius-sm);background:var(--color-gold);color:var(--color-on-gold);font-weight:700;font-size:1.0625rem;line-height:1.2;text-align:center;text-decoration:none;transition:transform .12s var(--ease),background-color .12s var(--ease);touch-action:manipulation}
 .btn:hover{background:#efc478;transform:translateY(-2px)}
 .btn:active{transform:none;background:#d4a149}
 .btn svg{width:20px;height:20px;flex:none}
 .action{max-width:25rem}
-.trust{margin-top:10px;font-size:1rem;line-height:1.45;color:var(--color-text-muted)}
+.ico{width:26px;height:26px;flex:none;color:var(--color-gold)}
 
 /* Topo */
-.top{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--color-border);font:600 1.1rem/1.1 var(--font-heading)}
-.top img{width:34px}
-.hero{display:grid;gap:28px;padding-top:24px}
-h1{font-size:clamp(2.3rem,1.35rem + 4.1vw,4.5rem);line-height:1.02;letter-spacing:-.04em}
+.top{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--color-border);font:600 1.1rem/1.1 var(--font-heading)}
+.top img{width:32px}
+.hero{display:grid;gap:14px;padding-top:20px}
+h1{font-size:clamp(2.2rem,1.35rem + 3.8vw,4.2rem);line-height:1.02;letter-spacing:-.04em}
 h1 em{display:block}
-.lead{margin-top:16px;font-size:clamp(1.125rem,1rem + .4vw,1.3rem);max-width:34em}
-.hero .action{margin-top:22px}
-.with{margin-top:22px;font-size:1rem}
-.portrait{position:relative;isolation:isolate;display:grid;justify-items:center;align-self:end}
-.portrait::before{content:'';position:absolute;z-index:-1;inset:4% 8% 0;border:1px solid rgb(227 178 92/.35);border-bottom:0;border-radius:50% 50% 0 0/43% 43% 0 0;background:radial-gradient(ellipse at 50% 60%,#2c4770,var(--color-bg-raised) 78%)}
-.portrait img{width:min(72%,16rem);translate:9% 0}
-.portrait figcaption{width:100%;background:var(--color-bg-raised);border-top:1px solid rgb(227 178 92/.35);padding:13px 16px 15px;text-align:center;font-size:1rem;color:var(--color-text-muted)}
-.portrait strong{display:block;font:600 1.375rem/1.3 var(--font-heading);color:var(--color-text)}
+.promise{margin-top:12px;padding-left:12px;border-left:3px solid var(--color-gold);font:600 clamp(1.2rem,1.05rem + .7vw,1.6rem)/1.25 var(--font-heading)}
+.lead{margin-top:12px;line-height:1.45;max-width:34em}
+.hero .action{margin-top:16px}
+.scene{width:100%;max-width:27rem;margin-inline:auto}
 
-/* Dores */
-.pains li{padding-block:24px;border-top:1px solid var(--color-border);font:500 clamp(1.25rem,1.1rem + .7vw,1.6rem)/1.4 var(--font-heading)}
-.pains li:first-child{border-top:0;padding-top:0}
-.pains li:last-child{padding-bottom:0}
+/* Dores: cartões ilustrados */
+.pains{display:grid;gap:10px;margin-top:18px}
+.pains li{display:grid;grid-template-columns:88px 1fr;align-items:center;border:1px solid var(--color-border);border-radius:var(--radius);background:var(--color-surface);overflow:hidden}
+.pains .art{align-self:stretch;display:grid;place-items:center;background:var(--color-bg)}
+.pains .art svg{width:72px;height:72px}
+.pains p{padding:13px 14px;line-height:1.35}
+.pains strong{display:block;font:600 1.25rem/1.2 var(--font-heading)}
+.pains .turn{border-color:var(--color-gold)}
+.pains .turn .art{background:var(--color-gold)}
+.pains .turn strong{color:var(--color-gold)}
 
-/* Lista com marcas */
-.ticks li{display:grid;grid-template-columns:24px 1fr;gap:14px;padding-block:16px;border-top:1px solid var(--color-border)}
-.ticks li:last-child{border-bottom:1px solid var(--color-border)}
-.ticks svg{width:24px;height:24px;margin-top:2px;color:var(--color-gold)}
+/* Comparação */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-top:18px;font-size:1rem;line-height:1.3;text-align:left}
+.cmp th,.cmp td{padding:0 8px}
+.cmp thead th{padding-block:10px;font-weight:700;vertical-align:bottom}
+.cmp tbody th{padding-top:9px;text-align:left;font-weight:400;color:var(--color-text-muted);border-top:1px solid var(--color-border)}
+.cmp tbody td{padding-block:2px 10px;vertical-align:top}
+.cmp .on{font-weight:650}
+.cmp thead .on{color:var(--color-gold)}
+/* Destaque da última coluna, por cima da tabela */
+.cmp-box{position:relative}
+.cmp-box::after{content:'';position:absolute;inset:0 0 0 auto;width:33.333%;border:2px solid var(--color-gold);border-radius:var(--radius-sm);background:var(--color-gold-soft);pointer-events:none}
+.cmp tbody:last-child td{font-weight:700}
 
-/* Peças */
-.pieces{display:grid;gap:16px;margin-top:28px}
-.piece{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:24px}
+/* Carta dividida em oferta e carro */
+.carta{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:16px}
+.carta .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.val{font:600 1.5rem/1.15 var(--font-heading);color:var(--color-gold);white-space:nowrap}
+.bar{display:grid;grid-template-columns:30fr 70fr;gap:4px;height:16px;margin-block:10px 8px}
+.bar i{border-radius:4px;background:var(--color-gold)}
+.bar i+i{background:var(--color-border-strong)}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:1rem;line-height:1.3}
+.parts.wide{grid-template-columns:auto auto}
+.parts>div:last-child{text-align:right}
+.parts b{display:block;font-size:1.125rem}
+.steps{display:grid;gap:12px;counter-reset:n;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.4}
+.steps li::before{content:counter(n);display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--color-gold);border-radius:50%;color:var(--color-gold);font:600 1.125rem/1 var(--font-heading)}
+.steps strong{display:block}
+.steps span{color:var(--color-text-muted)}
+.jog{display:grid;gap:18px;margin-top:18px}
+.tip{display:grid;grid-template-columns:26px 1fr;gap:12px;margin-top:14px;padding:14px;border-radius:var(--radius);background:var(--color-surface);border:1px solid rgb(227 178 92/.45);line-height:1.45}
 
-.piece h3{margin-bottom:8px}
-.piece dl{margin:0}.piece dt{margin-top:12px;font-size:1rem;color:var(--color-text-muted)}.piece dd{margin:2px 0 0}
-.piece.on{border:2px solid var(--color-gold)}
-.num{display:block;font:600 2.4rem/1 var(--font-heading);color:var(--color-gold);margin-bottom:14px}
-.note{margin-top:28px;padding:20px 22px;border-left:4px solid var(--color-gold);background:var(--color-bg-raised);border-radius:0 var(--radius-sm) var(--radius-sm) 0;max-width:46rem}
-/* Cartões e aviso sobre fundo claro */
-.cream .piece{background:#fffaf0;border-color:var(--color-cream-line)}
-.cream .note{background:#fffaf0;border-left-color:var(--color-cream-gold)}
-/* Escada: cada degrau mais alto que o anterior */
-.stairs{display:grid;gap:14px;margin-top:32px}
-.stairs li{border-radius:var(--radius);padding:22px 24px;border:1px solid var(--color-cream-line);background:#fffaf0}
-.stairs li.on{background:var(--color-bg);color:var(--color-text);border-color:var(--color-bg)}
-.stairs li:nth-child(2){margin-left:16px}.stairs li:nth-child(3){margin-left:32px}
-.stairs small{display:block;font-size:1rem;font-weight:700;margin-bottom:6px;color:var(--color-cream-gold)}
-.stairs .on small{color:var(--color-gold)}
+/* Qualquer carro */
+.cars{display:grid;gap:8px;margin-top:16px}
+.cars li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:11px 14px;background:#fffaf0;border:1px solid var(--color-cream-line);border-radius:var(--radius-sm);line-height:1.35}
+.cars .ico{color:var(--color-cream-gold);width:30px;height:30px}
+.cars strong{display:block}
+.cream details{border-color:var(--color-cream-line);margin-top:10px}
+.cream summary svg{color:var(--color-cream-gold)}
+.cream details p{color:var(--color-cream-muted)}
 
-/* Carta da Jéssica */
-.sign{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:1rem;line-height:1.35}
-.sign img{width:76px;height:76px;border-radius:50%;background:var(--color-surface);object-fit:cover}
+/* Simulador: tudo numa tela de celular */
+#simulador{scroll-margin-top:0;padding-block:20px 32px}
+.sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.sim label{display:block;font-size:1rem;font-weight:650;line-height:1.25;margin-bottom:5px}
+.field{display:flex;align-items:center;gap:5px;min-height:50px;padding:0 9px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface);font-weight:600}
+.field:focus-within{outline:3px solid var(--color-focus);outline-offset:2px}
+.field input{flex:1;width:100%;min-width:0;min-height:48px;border:0;background:none;color:var(--color-text);font:600 1.125rem/1.2 var(--font-body)}
+.field input:focus{outline:none}
+.field input::placeholder{color:var(--color-text-muted);opacity:.75}
+.hint{display:block;margin-top:4px;font-size:1rem;line-height:1.25;color:var(--color-text-muted)}
+.hint.err{color:var(--color-focus)}
+.out{margin-top:10px;display:grid;gap:8px}
+.out .carta{background:var(--color-surface);padding:11px 14px}
+.out .carta.on{border:2px solid var(--color-gold)}
+.out .parts b{font-size:1.125rem}
+.tag{font-size:1rem;color:var(--color-text-muted)}
+.ex .val,.ex b{color:var(--color-text-muted)}
+.parc{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--color-border);font-size:1rem;line-height:1.3}
+.parc b{color:var(--color-gold)!important}
+.sim-cta{margin-top:12px}
+.note{margin-top:6px;font-size:1rem;line-height:1.3;text-align:center;color:var(--color-text-muted)}
+.link-sim{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:1rem;text-align:center;color:var(--color-gold)}
+#sim-whats,#cta-final{font-size:1rem;padding-inline:8px}
+.small{margin-top:10px;font-size:1rem;line-height:1.45}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Escada */
+.stairs{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.stairs li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;border-radius:var(--radius-sm);padding:12px 14px;border:1px solid var(--color-border);background:var(--color-surface);line-height:1.35}
+.stairs li:nth-child(2){margin-left:14px}.stairs li:nth-child(3){margin-left:28px}
+.stairs .ico{width:30px;height:30px}
+.stairs strong{display:block}
+.stairs .on{background:var(--color-gold);border-color:var(--color-gold);color:var(--color-on-gold)}
+.stairs .on .ico{color:inherit}
+
+/* Fechamento */
+.close{background:var(--color-surface);border:1px solid var(--color-gold);border-radius:var(--radius);padding:clamp(20px,4vw,40px)}
+.sign{display:flex;align-items:center;gap:14px;font-size:1rem;line-height:1.35}
+.sign img{width:72px;height:72px;border-radius:50%;background:var(--color-bg);object-fit:cover;flex:none}
 .sign strong{display:block;font:600 1.25rem/1.2 var(--font-heading)}
-
-/* 12 meses */
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:26rem}
-.months i{aspect-ratio:1;border:1px solid var(--color-border-strong);border-radius:8px;display:grid;place-items:center;color:var(--color-text-muted)}
-.months svg{width:52%}
-
-
-/* Oferta */
-.offer{max-width:40rem;margin-inline:auto;background:var(--color-surface);border:1px solid var(--color-gold);border-radius:var(--radius);padding:clamp(24px,5vw,48px)}
-.offer .action{max-width:none}
+.busca{width:100%;max-width:17rem;margin:14px auto}
+.pre{font-weight:650}
+.crit{display:grid;gap:12px;margin-block:12px 18px}
+.crit li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;line-height:1.35}
+.crit .ico{width:30px;height:30px}
+.crit p{color:var(--color-text-muted)}
+.crit strong{display:block;color:var(--color-text)}
 
 /* FAQ */
 details{border-top:1px solid var(--color-border-strong)}
 details:last-child{border-bottom:1px solid var(--color-border-strong)}
-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding-block:14px;font-weight:650;cursor:pointer;list-style:none}
+summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding-block:10px;font-weight:650;line-height:1.3;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary svg{width:20px;height:20px;flex:none;color:var(--color-gold);transition:transform .2s var(--ease)}
 details[open] summary svg{transform:rotate(45deg)}
-details p{padding-bottom:22px;color:var(--color-text-muted)}
-
-/* Simulador */
-.promise{margin-top:16px;padding-left:14px;border-left:3px solid var(--color-gold);font:600 clamp(1.3rem,1.1rem + .8vw,1.75rem)/1.25 var(--font-heading);color:var(--color-text)}
-.link-sim{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:650;color:var(--color-gold)}
-.sim{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px;max-width:46rem}
-.sim .campo{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px;font-weight:650}
-.field{display:flex;align-items:center;gap:10px;min-height:58px;padding:0 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface);font-weight:600}
-.field:focus-within{outline:3px solid var(--color-focus);outline-offset:2px}
-.field input{flex:1;min-width:0;border:0;background:none;color:var(--color-text);font:600 1.25rem/1.2 var(--font-body)}
-.field input:focus{outline:none}
-.field input::placeholder{color:var(--color-text-muted);opacity:.7}
-.hint{font-size:1rem;font-weight:400;color:var(--color-text-muted)}
-.hint.err{color:var(--color-focus)}
-.sim-out{display:grid;gap:16px;margin-top:28px}
-.sim-out dd{font-weight:600}
-.sim-out .big{font:600 1.6rem/1.2 var(--font-heading);color:var(--color-gold)}
-.sim-cta{margin-top:24px}
-.small{margin-top:16px;font-size:1rem}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-footer{border-top:1px solid var(--color-border);padding-block:32px 48px;font-size:1rem;color:var(--color-text-muted)}
+details p{padding-bottom:16px;color:var(--color-text-muted)}
+/* Dúvidas em formato de conversa: pergunta de um lado, resposta do outro */
+.faq{display:grid;gap:10px}
+.faq details{border:0}
+.faq summary{padding:10px 14px;border-radius:var(--radius) var(--radius) var(--radius) 4px;background:var(--color-surface);border:1px solid var(--color-border)}
+.faq details p{margin:8px 0 4px 24px;padding:12px 14px;border-radius:var(--radius) var(--radius) 4px var(--radius);background:var(--color-text);color:var(--color-on-gold)}
+footer{border-top:1px solid var(--color-border);padding-block:22px 32px;font-size:1rem;line-height:1.45;color:var(--color-text-muted)}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
+@media (max-width:359px){.sim{grid-template-columns:minmax(0,1fr)}.cmp{font-size:.9375rem}.cmp th,.cmp td{padding-inline:3px}}
 @media (min-width:800px){
-  .stairs{grid-template-columns:repeat(3,1fr);align-items:end;gap:18px}
-  .stairs li:nth-child(n){margin-left:0}
-  .stairs li:nth-child(1){min-height:190px}.stairs li:nth-child(2){min-height:250px}.stairs li:nth-child(3){min-height:310px}
-  .hero{grid-template-columns:1.2fr .8fr;gap:48px;padding-top:40px}
-  .hero-copy{align-self:center;padding-bottom:40px}
-  .portrait img{width:min(88%,23rem)}
-  .split{grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-  .pieces{grid-template-columns:repeat(3,1fr)}
-  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-  .pains li,.pains li:first-child{border-top:1px solid var(--color-gold);padding:22px 0 0}
-  .sim{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  .sim-out{grid-template-columns:1fr 1fr}
+  .hero{grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:36px 44px}
+  .split{grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+  .split.start{align-items:start}
+  .pains{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .pains li{grid-template-columns:1fr;align-items:start}
+  .pains .art{padding-block:18px}.pains .art svg{width:104px;height:104px}
+  .pains p{padding:18px 20px 22px}.pains strong{font-size:1.45rem}
+  .jog{grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:28px}
+  #simulador{padding-block:var(--gap-section)}
+  .sim{gap:16px;margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
@@ -195,6 +232,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l2-5.500h12L20 12v6h-3v-2H7v2H4z"/><path d="M4 12h16"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.300 5 5.200.600-3.900 3.600 1.100 5.300L12 15.800 7.300 18.500l1.100-5.300L4.500 9.600 9.700 9z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.200"/><path d="M3 19c.500-3.600 2.800-5.500 6-5.500s5.500 1.900 6 5.500M15.500 5.200a3.200 3.200 0 010 5.600M17.500 13.900c2 .700 3.200 2.400 3.500 5.100"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.500L20 11v8.500H4z"/><path d="M10 19.500V14h4v5.500"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.500 9.300c-.500-.800-1.400-1.200-2.500-1.200-1.400 0-2.500.700-2.500 1.900 0 2.700 5 1.300 5 4 0 1.200-1.100 1.900-2.500 1.900-1.100 0-2-.400-2.500-1.200M12 6.500v11"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-pct" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18"/><circle cx="7.500" cy="7.500" r="2.500"/><circle cx="16.500" cy="16.500" r="2.500"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.500"/><path d="M12 12l7-7"/></symbol>
   </defs>
 </svg>
 
@@ -208,175 +252,161 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <main id="conteudo">
 
 <section class="shell hero" aria-labelledby="t-hero">
-  <div class="hero-copy">
+  <div>
     <h1 id="t-hero">Troque o aluguel do carro <em>por um carro seu.</em></h1>
     <p class="promise">Parcela que cabe no seu bolso, sem susto.</p>
-    <p class="lead">Para quem roda de app: monte o plano para comprar o carro ideal para você, zero ou seminovo, sem juros e sem precisar de uma entrada alta.</p>
+    <p class="lead">Para quem roda de app: compre o carro que você quer, <strong>zero, usado ou de um parente</strong>, com a entrada saindo da própria carta de crédito para chegar à sua vez mais cedo, <strong>sem precisar de uma entrada alta.</strong></p>
     <div class="action">
-      <a class="btn" href="#simulador">Fazer minha conta grátis <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="trust">São 2 números. A conta vai pronta para o WhatsApp da Jéssica, e ela responde com a parcela.</p>
+      <a class="btn" href="#simulador">Descobrir minha estratégia ideal <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <p class="with muted">Consórcio não tem juros, tem taxa de administração, e não tem data garantida para receber o crédito.</p>
   </div>
-  <figure class="portrait">
-    <img src="/plano-de-largada/assets/jessica-retrato.webp" width="640" height="811" alt="Jéssica Souza sorrindo, com crachá da Porto" fetchpriority="high">
-    <figcaption><strong>Jéssica Souza</strong>Consultora Porto de consórcio de veículo e imóvel</figcaption>
-  </figure>
+  <!-- Ilustração: carro na estrada com a chave na etiqueta -->
+  <svg class="scene" viewBox="0 0 400 150" width="400" height="150" aria-hidden="true">
+    <path d="M98 132a102 102 0 01204 0z" fill="#0a1f42"/><path d="M128 132a72 72 0 01144 0z" fill="#0f2a55"/>
+    <path d="M0 132h400" stroke="#5b7db3" stroke-width="2"/><path d="M14 142h44m30 0h44m30 0h44m30 0h44m30 0h44m30 0h44" stroke="#e3b25c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M92 118c-6 0-9-4-9-10 0-12 6-18 20-21l31-6 27-25c5-5 11-7 18-7h52c8 0 14 3 19 8l24 25 27 5c12 2 17 9 17 20 0 7-3 11-10 11z" fill="#e3b25c"/>
+    <path d="M150 80l19-18c3-3 7-4 11-4h19v22zM208 58h22c5 0 9 2 12 5l15 17h-49z" fill="#01122c"/>
+    <path d="M204 86v30M214 92h12" stroke="#c07830" stroke-width="2.500" stroke-linecap="round"/><path d="M301 91l13 3c2 3 3 5 3 8h-12z" fill="#f4eee2"/><path d="M84 100h10v8H83z" fill="#c07830"/>
+    <g fill="#01122c" stroke="#f4eee2" stroke-width="5"><circle cx="134" cy="117" r="15"/><circle cx="271" cy="117" r="15"/></g>
+    <g fill="none" stroke="#f4eee2" stroke-width="4" stroke-linecap="round"><circle cx="340" cy="34" r="11"/><path d="M332 42l-24 24m7-7 7 7m-1-13 5 5"/></g>
+  </svg>
 </section>
 
-<section class="raised sec" aria-label="Se você aluga carro para trabalhar">
-  <ul class="shell pains">
-    <li>Toda semana o aluguel do carro sai do seu ganho, e o carro nunca é seu.</li>
-    <li>Financiar pesa: tem juros e costuma pedir uma entrada que você não tem.</li>
-    <li>Ninguém te mostrou que dá para começar sem uma entrada alta.</li>
-  </ul>
+<section class="raised sec" aria-labelledby="t-dor">
+  <div class="shell">
+    <h2 id="t-dor">Se você roda com carro alugado, <em>conhece essa conta.</em></h2>
+    <ul class="pains">
+      <li><span class="art"><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="38" rx="5" fill="#0f2a55" stroke="#b9c3d6"/><path d="M8 23h40M18 8v8M38 8v8" stroke="#b9c3d6"/><path d="M17 32h5m6 0h5m6 0h1M17 41h5" stroke="#5b7db3"/><rect x="28" y="38" width="36" height="20" rx="4" fill="#e3b25c" stroke="#01122c"/><circle cx="46" cy="48" r="4.500" stroke="#01122c"/><path d="M52 66h12m-4-4 4 4-4 4" stroke="#e3b25c"/></svg></span><p><strong>Toda semana o aluguel sai do seu ganho,</strong> e o carro nunca é seu.</p></li>
+      <li><span class="art"><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M27 22a9 9 0 1118 0" stroke="#b9c3d6"/><path d="M22 22h28l9 32a4 4 0 01-4 5H17a4 4 0 01-4-5z" fill="#0f2a55" stroke="#b9c3d6"/><path d="M44 32L28 50" stroke="#e3b25c" stroke-width="3.500"/><circle cx="29" cy="34" r="3.500" stroke="#e3b25c"/><circle cx="43" cy="48" r="3.500" stroke="#e3b25c"/><path d="M6 66h60" stroke="#5b7db3"/></svg></span><p><strong>Financiar pesa:</strong> juros altos e uma entrada que você não tem.</p></li>
+      <li class="turn"><span class="art"><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#0a1730" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="27" r="13"/><circle cx="20" cy="23" r="2.500" fill="#0a1730"/><path d="M33 36l26 26M50 53l7-7M42 45l5-5"/><path d="M50 10v8M62 22h-8M59 13l-5 5"/></svg></span><p><strong>Ninguém te mostrou</strong> que dá para começar sem uma entrada alta.</p></li>
+    </ul>
+  </div>
 </section>
 
-<section class="shell sec" aria-labelledby="t-comp">
-  <h2 id="t-comp" style="max-width:17em">Você já paga por um carro todo mês. <em>A diferença é para quem vai o dinheiro.</em></h2>
-  <div class="pieces">
-    <div class="piece"><h3>Continuar alugando</h3><dl><dt>Entrada</dt><dd>Não é compra</dd><dt>O que você paga</dt><dd>Aluguel, enquanto usar</dd><dt>Quando tem o carro</dt><dd>Na hora, mas é de outra pessoa</dd><dt>No fim</dt><dd><strong>Você devolve o carro</strong></dd></dl></div>
-    <div class="piece"><h3>Financiar</h3><dl><dt>Entrada</dt><dd>Costuma ser pedida</dd><dt>O que você paga</dt><dd>Parcela com juros</dd><dt>Quando tem o carro</dt><dd>Logo após a aprovação</dd><dt>No fim</dt><dd><strong>O carro é seu</strong></dd></dl></div>
-    <div class="piece on"><h3>Plano com consórcio</h3><dl><dt>Entrada</dt><dd>Não é obrigatória; a oferta pode sair do próprio crédito</dd><dt>O que você paga</dt><dd>Parcela sem juros, com taxa de administração e, conforme o plano, fundo de reserva e seguro</dd><dt>Quando tem o carro</dt><dd>Quando chega a sua vez, sem data garantida</dd><dt>No fim</dt><dd><strong>O carro é seu</strong></dd></dl></div>
+<section class="sec" aria-labelledby="t-comp">
+  <div class="shell split">
+    <h2 id="t-comp">Você já paga por um carro todo mês. <em>A diferença é para quem vai o dinheiro.</em></h2>
+    <div class="cmp-box"><table class="cmp" aria-labelledby="t-comp">
+      <thead><tr><th scope="col" id="c1">Alugar</th><th scope="col" id="c2">Financiar</th><th scope="col" id="c3" class="on">Plano de Largada</th></tr></thead>
+      <tbody><tr><th scope="rowgroup" id="g1" colspan="3">Entrada</th></tr><tr><td headers="g1 c1">Não é compra</td><td headers="g1 c2">Costuma ser pedida</td><td headers="g1 c3" class="on">Pode sair da carta</td></tr></tbody>
+      <tbody><tr><th scope="rowgroup" id="g2" colspan="3">O que você paga</th></tr><tr><td headers="g2 c1">Aluguel sem fim</td><td headers="g2 c2">Parcela com juros</td><td headers="g2 c3" class="on">Parcela com taxa, sem juros</td></tr></tbody>
+      <tbody><tr><th scope="rowgroup" id="g3" colspan="3">Quando pega o carro</th></tr><tr><td headers="g3 c1">Na hora</td><td headers="g3 c2">Após a aprovação</td><td headers="g3 c3" class="on">Quando chega a sua vez</td></tr></tbody>
+      <tbody><tr><th scope="rowgroup" id="g4" colspan="3">No fim</th></tr><tr><td headers="g4 c1">Você devolve</td><td headers="g4 c2">O carro é seu</td><td headers="g4 c3" class="on">O carro é seu</td></tr></tbody>
+    </table></div>
   </div>
 </section>
 
 <section class="raised sec" aria-labelledby="t-emb">
   <div class="shell">
-    <h2 id="t-emb" style="max-width:17em">A jogada para quem tem pressa: <em>a entrada embutida.</em></h2>
-    <div class="pieces">
-      <div class="piece"><span class="num" aria-hidden="true">1</span><h3>Você escolhe a carta com folga</h3><p class="muted">Carta é o valor do crédito. Você pensa no carro que quer e pede uma carta um pouco maior.</p></div>
-      <div class="piece"><span class="num" aria-hidden="true">2</span><h3>Parte da carta vira a entrada</h3><p class="muted">Em vez de sair do seu bolso, uma parte do próprio crédito entra como oferta no grupo. Se ela for aceita, esse valor sai da carta e abate parte do que você deve.</p></div>
-      <div class="piece"><span class="num" aria-hidden="true">3</span><h3>Oferta forte, mais chance</h3><p class="muted">Se a sua oferta passa do que o grupo costuma aceitar, aumenta a chance de a sua vez chegar mais cedo.</p></div>
+    <h2 id="t-emb">A jogada para quem tem pressa: <em>a entrada embutida.</em></h2>
+    <div class="jog">
+      <div class="carta">
+        <div class="tot"><span>Exemplo: carta de</span><span class="val">R$ 80 mil</span></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i></div>
+        <div class="parts"><div><b>R$ 24 mil</b>viram a sua oferta (30%)</div><div><b>R$ 56 mil</b>ficam para o carro</div></div>
+      </div>
+      <ol class="steps" role="list">
+        <li><div><strong>Você escolhe a carta com folga</strong><span>Carta é o valor do crédito. Peça um pouco mais do que o carro custa.</span></div></li>
+        <li><div><strong>Parte da carta vira a entrada</strong><span>Ela entra como oferta no grupo, em vez de sair do seu bolso.</span></div></li>
+        <li><div><strong>Oferta forte, vez mais cedo</strong><span>Quanto mais ela passa do que o grupo costuma aceitar, mais cedo a sua vez tende a chegar.</span></div></li>
+      </ol>
     </div>
-    <div class="note" style="background:var(--color-bg)">
-      <p><strong>Exemplo só para entender a conta:</strong> numa carta de R$ 80 mil com 30% de entrada embutida, R$ 24 mil viram a oferta. Se ela for aceita, sobram R$ 56 mil para comprar o carro.</p>
-      <p class="muted" style="margin-top:10px">O limite muda de grupo para grupo, e nem todo grupo aceita. A escolha depende das ofertas de cada mês: ninguém pode garantir a data. Depois de receber o crédito, você continua pagando as parcelas.</p>
+    <div class="tip"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><p><strong>Tem um valor guardado? Melhor ainda.</strong> Ele pode reforçar a sua oferta ou deixar a carta menor. Carta menor, menos taxa para pagar. Conte esse valor para a Jéssica no WhatsApp.</p></div>
+  </div>
+</section>
+
+<section class="shell" id="simulador" aria-labelledby="t-sim">
+  <div class="split">
+  <h2 id="t-sim">Veja um plano <em>dentro da sua realidade.</em></h2>
+  <div>
+  <form class="sim" id="sim" novalidate onsubmit="return false">
+    <div><label for="sim-aluguel">Aluguel por semana</label>
+      <span class="field"><span aria-hidden="true">R$</span><input id="sim-aluguel" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="700" aria-describedby="h-aluguel"></span>
+      <span class="hint" id="h-aluguel">Sem combustível</span>
+    </div>
+    <div><label for="sim-carro">Carro que você quer</label>
+      <span class="field"><span aria-hidden="true">R$</span><input id="sim-carro" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="56.000" aria-describedby="h-carro"></span>
+      <span class="hint" id="h-carro">Novo ou usado</span>
+    </div>
+  </form>
+  <p class="sr" id="sim-resumo" aria-live="polite"></p>
+  <div class="out">
+    <div class="carta" id="p-aluguel">
+      <div class="parts wide"><div>Aluguel em 1 ano <span class="tag" id="o-tag-a"></span><b id="o-ano">—</b></div><div>Em 2 anos<b id="o-2anos">—</b></div></div>
+    </div>
+    <div class="carta on" id="p-carta">
+      <div class="tot"><span><strong>Sua carta</strong> <span class="tag" id="o-tag"></span></span><span class="val" id="o-carta">—</span></div>
+      <div class="bar" aria-hidden="true"><i></i><i></i></div>
+      <div class="parts"><div>Vira oferta (30%)<b id="o-oferta">—</b></div><div>Fica para o carro<b id="o-sobra">—</b></div></div>
+      <p class="parc"><span>Próximo passo</span><b>achar o grupo ideal</b></p>
     </div>
   </div>
+  <div class="sim-cta">
+    <a class="btn" id="sim-whats" href="https://wa.me/556131992455?text=Oi%2C%20J%C3%A9ssica!%20Vi%20o%20Plano%20de%20Largada%20no%20site.%0A%0AQual%20o%20pr%C3%B3ximo%20passo%3F">Descobrir minha estratégia ideal</a>
+    <p class="note">Abre o WhatsApp com a sua simulação.</p>
+    <a class="link-sim" id="sem-conta" href="https://wa.me/556131992455?text=Oi%2C%20J%C3%A9ssica!%20Vi%20a%20p%C3%A1gina%20do%20Plano%20de%20Largada%20e%20quero%20tirar%20uma%20d%C3%BAvida%20antes%20de%20fazer%20a%20simula%C3%A7%C3%A3o.">Tenho uma dúvida, quero falar com a Jéssica</a>
+  </div>
+  <p class="muted small">Simulação com 30% de entrada embutida. O percentual muda conforme o grupo.</p>
+  </div></div>
 </section>
 
 <!-- Regras: Regulamento Automóvel Porto, maio/2025, cláusulas 39, 40.1, 44.2.1 e 45 -->
 <section class="cream sec" aria-labelledby="t-carro">
-  <div class="shell">
-    <h2 id="t-carro" style="max-width:17em">Não precisa ser carro zero. <em>Quem escolhe o carro é você.</em></h2>
-    <p class="read" style="margin-top:14px">A carta não prende você a uma loja nem a um modelo. Com o crédito liberado, você negocia com o valor da carta na mão, como quem compra à vista.</p>
-    <div class="pieces">
-      <div class="piece"><h3>Zero km</h3><p>Direto na concessionária, no modelo que fizer sentido para o seu trabalho.</p></div>
-      <div class="piece"><h3>Seminovo ou usado</h3><p>De loja ou de particular, com até 8 anos de fabricação, contando o ano atual.</p></div>
-      <div class="piece"><h3>De parente ou conhecido</h3><p>O carro do tio, da prima ou do vizinho também vale. Só não pode ser do seu marido ou da sua esposa, nem de empresa da qual você é sócio.</p></div>
+  <div class="shell split">
+    <div>
+      <h2 id="t-carro">Não precisa ser carro zero. <em>Quem escolhe o carro é você.</em></h2>
+      <p style="margin-top:10px">Com o crédito liberado, você negocia <strong>com o valor da carta na mão, como quem compra à vista.</strong></p>
     </div>
-    <div class="note">
-      <p><strong>Quanto você tem para negociar:</strong> o valor total da carta. Se usou a entrada embutida, é o que sobra depois dela.</p>
-      <p style="margin-top:10px">O carro custa mais? Você completa a diferença. Custa menos? A sobra abate as últimas parcelas ou, se já estiver tudo quitado, volta para você. Uma parte, de até 10% do crédito, também pode pagar documentação e seguro do carro. Antes da compra, a administradora analisa o carro e o seu crédito, e o carro fica como garantia até você quitar.</p>
+    <div>
+      <ul class="cars">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><p><strong>Zero km</strong>Direto na concessionária</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg><p><strong>Seminovo ou usado</strong>De loja ou particular, com até 8&nbsp;anos</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg><p><strong>De parente ou conhecido</strong>O carro do tio, da prima ou do vizinho</p></li>
+      </ul>
+      <details><summary>E se o carro custar mais ou menos que a carta?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Custa mais? Você completa. Custa menos? A sobra abate as últimas parcelas ou, com tudo quitado, volta para você. Não vale carro do seu marido ou da sua esposa, nem de empresa da qual você é sócio. Os 8 anos contam o ano atual. E confira o ano e o modelo que o seu app aceita.</p></details>
     </div>
   </div>
 </section>
 
-<section class="shell sec" id="simulador" aria-labelledby="t-sim">
-  <h2 id="t-sim" style="max-width:17em">Veja um plano <em>dentro da sua realidade.</em></h2>
-  <p class="muted read" style="margin-top:14px">Coloque quanto você paga hoje e o carro que quer. A conta aparece na hora e vai pronta para o WhatsApp da Jéssica.</p>
-  <form class="sim" id="sim" novalidate onsubmit="return false">
-    <div class="campo"><label for="sim-aluguel">Aluguel do carro por semana</label>
-      <span class="field"><span aria-hidden="true">R$</span><input id="sim-aluguel" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="700" aria-describedby="h-aluguel"></span>
-      <span class="hint" id="h-aluguel">Só o aluguel, sem combustível.</span>
-    </div>
-    <div class="campo"><label for="sim-carro">Valor do carro que você quer</label>
-      <span class="field"><span aria-hidden="true">R$</span><input id="sim-carro" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="56.000" aria-describedby="h-carro"></span>
-      <span class="hint" id="h-carro">Zero, seminovo ou de um parente. Por exemplo, 56.000.</span>
-    </div>
-  </form>
-  <p class="sr" id="sim-resumo" aria-live="polite"></p>
-  <div class="sim-out">
-    <div class="piece"><h3>Se continuar alugando</h3><dl>
-      <dt>Em 1 ano</dt><dd class="big" id="o-ano">—</dd>
-      <dt>Em 2 anos</dt><dd id="o-2anos">—</dd>
-      <dt>No fim</dt><dd>O carro continua sendo de outra pessoa</dd></dl></div>
-    <div class="piece on"><h3>No plano com entrada embutida</h3><dl>
-      <dt>Carta com folga (exemplo com 30%)</dt><dd class="big" id="o-carta">—</dd>
-      <dt>Parte da carta que vira a oferta</dt><dd id="o-oferta">—</dd>
-      <dt>Sobra para o carro, se a oferta for aceita</dt><dd id="o-sobra">—</dd>
-      <dt>Parcela</dt><dd>A Jéssica calcula com a tabela do grupo, e vocês veem juntos se ela cabe no seu orçamento</dd></dl></div>
-  </div>
-  <div class="action sim-cta">
-    <a class="btn" id="sim-whats" href="https://wa.me/556131992455?text=Oi%2C%20J%C3%A9ssica!%20Vi%20o%20Plano%20de%20Largada%20no%20site.%0A%0AQual%20o%20pr%C3%B3ximo%20passo%3F">Receber minha parcela no WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <p class="trust">Abre o WhatsApp da Jéssica com a sua conta já escrita. É só enviar. Ela responde com a parcela do grupo, que segue as regras do contrato, inclusive taxa, seguro e reajuste.</p>
-    <a class="link-sim" id="sem-conta" href="https://wa.me/556131992455?text=Oi%2C%20J%C3%A9ssica!%20Vi%20a%20p%C3%A1gina%20do%20Plano%20de%20Largada%20e%20quero%20tirar%20uma%20d%C3%BAvida%20antes%20de%20fazer%20a%20conta.">Prefiro tirar uma dúvida antes</a>
-  </div>
-  <p class="muted small read">Estimativa, não é proposta. Os 30% são só um exemplo: o limite da entrada embutida muda de grupo para grupo, e a escolha depende das ofertas de cada mês, sem data garantida. Nada do que você digita aqui é enviado ao site; só vai para o WhatsApp se você tocar no botão.</p>
-</section>
-
-<section class="cream" aria-labelledby="t-esc">
-  <div class="shell sec">
+<section class="sec" aria-labelledby="t-esc">
+  <div class="shell split">
     <h2 id="t-esc">Um bem de cada vez. <em>Cada degrau prepara o próximo.</em></h2>
-    <ol class="stairs" role="list" style="padding:0;list-style:none;margin-bottom:0">
-      <li class="on"><small>Degrau 1: você está aqui</small><h3>O carro</h3><p>Você sai do aluguel do carro e constrói o primeiro bem no seu nome.</p></li>
-      <li><small>Degrau 2</small><h3>O imóvel</h3><p>Com o carro quitado e o hábito da parcela, você se prepara para o imóvel.</p></li>
-      <li><small>Degrau 3</small><h3>Crédito com garantia</h3><p>O imóvel quitado pode virar garantia para buscar crédito com juros menores que os do empréstimo comum.</p></li>
+    <ol class="stairs" role="list">
+      <li class="on"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg><p><strong>1. O carro: você começa aqui</strong>Sai do aluguel e constrói o primeiro bem no seu nome.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><p><strong>2. O imóvel</strong>Com o carro quitado, o hábito da parcela vai para o imóvel.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg><p><strong>3. Crédito com garantia</strong>O imóvel quitado pode virar garantia de um crédito mais barato.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="shell sec" aria-labelledby="t-sol">
-  <h2 id="t-sol">O que acontece depois da sua conta</h2>
-  <div class="pieces">
-    <div class="piece"><span class="num" aria-hidden="true">1</span><h3>Você envia a conta</h3><p class="muted">O WhatsApp abre com a mensagem pronta: o aluguel que você paga, o carro que quer e a carta estimada.</p></div>
-    <div class="piece"><span class="num" aria-hidden="true">2</span><h3>A Jéssica calcula a parcela</h3><p class="muted">Ela usa a tabela do grupo e mostra a taxa, o prazo e quanto da carta pode virar a oferta.</p></div>
-    <div class="piece"><span class="num" aria-hidden="true">3</span><h3>Você decide</h3><p class="muted">Se a parcela couber no seu bolso, vocês seguem para o consórcio do carro. Se não couber, você não assina nada.</p></div>
-  </div>
-</section>
-
-<section class="raised" aria-labelledby="t-custo">
-  <div class="shell sec split">
-    <div>
-      <h2 id="t-custo" style="margin-bottom:28px">Mais um ano sem plano são mais <em>12 meses de aluguel</em> do carro.</h2>
-      <div class="months" aria-hidden="true"><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></i></div>
-    </div>
-    <ul class="ticks">
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Saiba quanto do seu ganho vai para o carro dos outros.</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Chegue na conversa sabendo o que perguntar sobre o grupo, a taxa e a parcela.</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Entenda quanto sobra para o carro depois da entrada embutida.</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tenha uma ordem: o carro primeiro, depois o resto.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="shell sec split" aria-labelledby="t-quem">
-  <div>
-    <h2 id="t-quem">Quem te mostra o caminho é a Jéssica.</h2>
-    <div class="sign"><img src="/plano-de-largada/assets/jessica-avatar.webp" width="240" height="240" alt="" loading="lazy"><p><strong>Jéssica Souza</strong>Acesse o Capital</p></div>
-  </div>
-  <div class="stack read">
-    <p>Ela é consultora Porto de consórcio de veículo e imóvel.</p>
-    <p>Com ela você vê a conta inteira, inclusive a parte chata: a taxa, o crédito que diminui com a entrada embutida e o fato de não existir data garantida.</p>
-    <p><strong>Você decide com a conta na mão.</strong></p>
-  </div>
-</section>
-
 <section class="raised sec" aria-labelledby="t-final">
-  <div class="shell"><div class="offer">
-    <h2 id="t-final">Quanto ficaria a parcela do <em>seu carro?</em></h2>
-    <p style="margin-top:12px">Faça a conta com o seu aluguel e o carro que você quer. A Jéssica responde no WhatsApp com a parcela.</p>
-    <div class="action" style="margin-top:24px">
-      <a class="btn" id="cta-final" href="#simulador"><span>Fazer minha conta grátis</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="trust">Fazer a conta não custa nada e não te obriga a contratar.</p>
+  <div class="shell"><div class="close split">
+    <div>
+      <h2 id="t-final">Não é qualquer grupo. <em>É o ideal para você.</em></h2>
+      <svg class="busca" viewBox="0 0 300 120" width="300" height="120" aria-hidden="true"><g transform="translate(8 0)"><rect x="0" y="22" width="76" height="76" rx="12" fill="#01122c" stroke="#22406f" stroke-width="2"/><g fill="#5b7db3"><circle cx="38" cy="46" r="8"/><path d="M24 72c1-10 6-15 14-15s13 5 14 15z"/><circle cx="18" cy="53" r="5.500"/><path d="M9 72c.500-8 4-11 9-11 2 0 4 .500 5 1.500-3 3-4 6-4.500 9.500z"/><circle cx="58" cy="53" r="5.500"/><path d="M67 72c-.500-8-4-11-9-11-2 0-4 .500-5 1.500 3 3 4 6 4.500 9.500z"/></g><path d="M20 84h36" stroke="#5b7db3" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(112 0)"><rect x="0" y="22" width="76" height="76" rx="12" fill="#e3b25c" stroke="#e3b25c" stroke-width="2"/><g fill="#0a1730"><circle cx="38" cy="46" r="8"/><path d="M24 72c1-10 6-15 14-15s13 5 14 15z"/><circle cx="18" cy="53" r="5.500"/><path d="M9 72c.500-8 4-11 9-11 2 0 4 .500 5 1.500-3 3-4 6-4.500 9.500z"/><circle cx="58" cy="53" r="5.500"/><path d="M67 72c-.500-8-4-11-9-11-2 0-4 .500-5 1.500 3 3 4 6 4.500 9.500z"/></g><path d="M20 84h36" stroke="#0a1730" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(216 0)"><rect x="0" y="22" width="76" height="76" rx="12" fill="#01122c" stroke="#22406f" stroke-width="2"/><g fill="#5b7db3"><circle cx="38" cy="46" r="8"/><path d="M24 72c1-10 6-15 14-15s13 5 14 15z"/><circle cx="18" cy="53" r="5.500"/><path d="M9 72c.500-8 4-11 9-11 2 0 4 .500 5 1.500-3 3-4 6-4.500 9.500z"/><circle cx="58" cy="53" r="5.500"/><path d="M67 72c-.500-8-4-11-9-11-2 0-4 .500-5 1.500 3 3 4 6 4.500 9.500z"/></g><path d="M20 84h36" stroke="#5b7db3" stroke-width="3" stroke-linecap="round"/></g><g fill="none" stroke="#f4eee2" stroke-width="5" stroke-linecap="round"><circle cx="150" cy="58" r="50"/><path d="M186 94l18 19"/></g></svg>
+      <div class="sign"><img src="/plano-de-largada/assets/jessica-avatar.webp" width="240" height="240" alt="" loading="lazy"><p><strong>Jéssica Souza</strong>Consultora Porto. Pesquisa os grupos e monta a estratégia com você.</p></div>
+    </div>
+    <div>
+      <p class="pre">O que entra na busca:</p>
+      <ul class="crit">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg><p><strong>Quanto você tem hoje</strong>Para começar com pouco, no seu ritmo</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><p><strong>A melhor data de assembleia</strong>É nela que o grupo define de quem é a vez</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><p><strong>A oferta certa</strong>O tipo e o valor que fazem sentido no grupo</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pct"/></svg><p><strong>A menor taxa e a quitação rápida</strong>Para pagar menos e terminar antes</p></li>
+      </ul>
+      <a class="btn" id="cta-final" href="#simulador">Descobrir minha estratégia ideal</a>
     </div>
   </div></div>
 </section>
 
 <section class="sec" aria-labelledby="t-faq">
-  <div class="shell split">
-    <h2 id="t-faq">Perguntas frequentes</h2>
-    <div>
-      <details><summary>Preciso de dinheiro para a entrada?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não precisa de uma entrada alta. Em grupos que aceitam, parte da carta pode virar a sua oferta para adiantar a vez. No contrato, isso aparece com o nome de "lance embutido". Se a oferta for aceita, o valor que sobra para o carro fica menor, e essa conta precisa entrar na escolha da carta.</p></details>
-      <details><summary>Em quanto tempo eu tenho o carro?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Depende do grupo. Todo mês a vez pode chegar por sorteio ou por oferta. Uma oferta mais forte aumenta a chance de a sua vez chegar cedo, mas ninguém pode garantir o mês. Enquanto isso, planeje continuar com o carro que você usa hoje.</p></details>
-      <details><summary>Isso é financiamento?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. Consórcio não tem juros, tem taxa de administração e pode ter fundo de reserva e seguro. Antes de decidir, compare o custo total das duas propostas.</p></details>
-      <details><summary>A parcela é fixa?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ela já vem definida no contrato, mas pode ter reajuste, conforme as regras do grupo. Peça para ver essa regra antes de assinar.</p></details>
-      <details><summary>Depois que recebo o crédito, paro de pagar?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. Você compra o carro e continua pagando as parcelas até o fim do plano. Até quitar, o carro costuma ficar como garantia da administradora.</p></details>
-      <details><summary>O crédito sai direto quando chega a minha vez?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Antes de liberar o crédito, a administradora faz uma análise. Por isso, conte para a Jéssica desde o começo como estão o seu nome e a sua renda.</p></details>
-      <details><summary>Posso comprar um carro usado ou de um parente?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Pode. Pela regra da Porto, o carro pode ser novo ou usado com até 8 anos de fabricação, contando o ano atual, de loja ou de particular, inclusive de parente. Não vale carro do próprio cônjuge nem de empresa da qual você é sócio. A administradora analisa o carro antes de liberar o crédito.</p></details>
-      <details><summary>Dá para rodar no app com esse carro?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Cada app tem regras de ano e modelo, e a administradora também tem regras para o carro. Confira as duas antes de escolher.</p></details>
-      <details><summary>Fazer a conta já é contratar o consórcio?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. A conta é grátis e serve para você e a Jéssica conversarem com números. O consórcio só começa se você decidir e assinar o contrato com a administradora.</p></details>
+  <div class="shell split start">
+    <h2 id="t-faq">Ficou na dúvida? <em>Resposta rápida.</em></h2>
+    <div class="faq">
+      <details><summary>Preciso ter dinheiro guardado?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não precisa de uma entrada alta. Em grupos que aceitam, parte da carta vira a sua oferta, o chamado "lance embutido". Se você tiver algum valor, ele entra na estratégia.</p></details>
+      <details><summary>Em quanto tempo pego o carro?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Todo mês tem assembleia, e a vez chega por sorteio ou por oferta. Tem pressa? Oferta forte no grupo certo tende a adiantar a sua vez. O mês exato não dá para cravar.</p></details>
+      <details><summary>Qual a diferença para o financiamento?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No financiamento, o carro sai na aprovação, com juros na parcela. No consórcio não tem juros, tem taxa de administração, e o carro vem quando chega a sua vez, por sorteio ou por oferta. A parcela segue a regra de reajuste do contrato até quitar.</p></details>
+      <details><summary>E se o meu nome estiver enrolado?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Conte logo para a Jéssica. Na hora de liberar o crédito, a administradora analisa seu nome, sua renda e o carro, que fica como garantia até quitar. Sabendo antes, dá para planejar.</p></details>
     </div>
   </div>
 </section>
@@ -385,7 +415,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <footer>
   <div class="shell stack">
     <p>Acesse o Capital</p>
-    <p class="read">Consórcio não tem juros, tem taxa de administração, e não tem data garantida para receber o crédito. A conta desta página é uma estimativa: não é proposta e não garante aprovação nem prazo. Condições do consórcio seguem as regras da administradora (Porto).</p>
+    <p class="read">Consórcio não tem juros, tem taxa de administração, e não tem data garantida para receber o crédito. A simulação é uma estimativa, sujeita à análise e às regras da administradora (Porto).</p>
     <p><a href="https://acesseocapital.com.br/privacidade">Política de privacidade</a> · <a href="https://acesseocapital.com.br/termos">Termos de uso</a></p>
   </div>
 </footer>
@@ -398,13 +428,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   var aluguel = $('sim-aluguel'), carro = $('sim-carro'), whats = $('sim-whats'), final = $('cta-final'), resumo = $('sim-resumo');
   var campos = [
     {el: aluguel, hint: $('h-aluguel'), min: 50, max: 10000,
-     txt: 'Só o aluguel, sem combustível.',
-     baixo: 'Confira o valor: é o aluguel de uma semana, por exemplo 700.',
-     alto: 'Confira o valor: é o aluguel de uma semana, por exemplo 700.'},
+     ex: 700, txt: 'Sem combustível',
+     baixo: 'Confira: é o valor de 1 semana.',
+     alto: 'Confira: é o valor de 1 semana.'},
     {el: carro, hint: $('h-carro'), min: 10000, max: 1000000,
-     txt: 'Zero, seminovo ou de um parente. Por exemplo, 56.000.',
-     baixo: 'Parece pouco para um carro. Digite o valor inteiro, por exemplo 56.000.',
-     alto: 'Confira o valor: o simulador vai até R$ 1 milhão.'}
+     ex: 56000, txt: 'Novo ou usado',
+     baixo: 'Digite o valor inteiro, como 56.000.',
+     alto: 'O limite é R$ 1 milhão.'}
   ];
   var brl = function (n) {
     return n > 0 ? 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}) : '—';
@@ -420,7 +450,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   }
   function validar(c) {
     var n = ler(c.el), erro = '';
-    if (isNaN(n)) erro = 'Use só números, por exemplo ' + (c.el === carro ? '56.000' : '700') + '.';
+    if (isNaN(n)) erro = 'Só números, como ' + (c.el === carro ? '56.000' : '700') + '.';
     else if (c.el.value.trim() && n < c.min) erro = c.baixo;
     else if (n > c.max) erro = c.alto;
     c.hint.textContent = erro || c.txt;
@@ -431,15 +461,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   var ultimo = {};
   function calc() {
     var a = validar(campos[0]), c = validar(campos[1]);
+    // Campo vazio mostra o exemplo, apagado; só a conta da pessoa vai para o WhatsApp
+    var exA = !aluguel.value.trim(), exC = !carro.value.trim();
+    var va = exA ? campos[0].ex : a, vc = exC ? campos[1].ex : c;
     // Centavos: conta em centavos inteiros para não perder nada
-    var ano = Math.round(a * 100 * 52) / 100, dois = Math.round(a * 100 * 104) / 100;
-    var carta = c ? Math.ceil(Math.round(c * 100) / Math.round((1 - EMBUTIDA) * 100000)) * 1000 : 0;
+    var ano = Math.round(va * 100 * 52) / 100, dois = Math.round(va * 100 * 104) / 100;
+    var carta = vc ? Math.ceil(Math.round(vc * 100) / Math.round((1 - EMBUTIDA) * 100000)) * 1000 : 0;
     var oferta = Math.round(carta * EMBUTIDA * 100) / 100, sobra = carta - oferta;
     $('o-ano').textContent = brl(ano);
     $('o-2anos').textContent = brl(dois);
     $('o-carta').textContent = brl(carta);
     $('o-oferta').textContent = brl(oferta);
     $('o-sobra').textContent = brl(sobra);
+    $('p-aluguel').classList.toggle('ex', exA);
+    $('p-carta').classList.toggle('ex', exC);
+    $('o-tag-a').textContent = exA ? '(exemplo)' : '';
+    $('o-tag').textContent = exC ? '(exemplo)' : '';
     var msg = [
       'Oi, Jéssica! Fiz a simulação do Plano de Largada no site.',
       '',
@@ -448,12 +485,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       '',
       'Na simulação, usei 30% de entrada embutida numa carta de ' + brl(carta) + ' para obter ' + brl(sobra) + ' para o carro.',
       '',
-      'Qual o próximo passo?'
+      'Quero descobrir a estratégia ideal para mim. Qual o próximo passo?'
     ].join('\n');
     // Os dois botões só viram WhatsApp com a conta completa; antes disso levam ao simulador
     whats.href = a && c ? 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(msg) : '#simulador';
     final.href = a && c ? whats.href : '#simulador';
-    final.firstElementChild.textContent = a && c ? 'Receber minha parcela no WhatsApp' : 'Fazer minha conta grátis';
     ultimo = {a: a, ano: ano, c: c, carta: carta, sobra: sobra};
   }
   // Leitor de tela: um resumo curto só ao sair do campo, não a cada tecla
@@ -483,13 +519,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     if (!falta) return contato('Simulador Plano de Largada');
     e.preventDefault();
     if (!falta.el.hasAttribute('aria-invalid')) {
-      falta.hint.textContent = 'Preencha este valor para a conta ir completa.';
+      falta.hint.textContent = 'Preencha este valor.';
       falta.hint.className = 'hint err';
       falta.el.setAttribute('aria-invalid', 'true');
     }
     falta.el.focus();
   });
   final.addEventListener('click', function () {
+    calc();
     if (ultimo.a && ultimo.c) contato('Simulador Plano de Largada');
   });
   $('sem-conta').addEventListener('click', function () {
