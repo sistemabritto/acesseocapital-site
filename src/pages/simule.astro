@@ -36,9 +36,9 @@ const total = questions.length + 1; // data-step do contato
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6" /></svg>
               Voltar
             </button>
-            <p class="progress-label" data-progress>Pergunta {i + 1} de {questions.length}</p>
+            <p class="progress-label sr-only" data-progress>Pergunta {i + 1} de {questions.length}</p>
           </div>
-          <div class="progress" aria-hidden="true"><span style={`width:${((i + 1) / total) * 100}%`}></span></div>
+          <div class="progress" aria-hidden="true" data-on={i + 1}></div>
           {q.options ? (
             <fieldset class="question" data-key={q.key}>
               <legend><h1 id={`t${i + 1}`}>{q.title}</h1></legend>
@@ -77,9 +77,9 @@ const total = questions.length + 1; // data-step do contato
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6" /></svg>
             Voltar
           </button>
-          <p class="progress-label">Último passo</p>
+          <p class="progress-label sr-only">Último passo</p>
         </div>
-        <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
+        <div class="progress" aria-hidden="true" data-on="all"></div>
         <h1 id="tc">Seus dados de contato</h1>
         <div class="fields">
           <div class="field">
@@ -146,8 +146,10 @@ const total = questions.length + 1; // data-step do contato
   .back:hover { color: var(--color-text); }
   .back[hidden] { visibility: hidden; display: inline-flex; }
   .progress-label { color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-  .progress { height: 4px; background: var(--color-border); border-radius: 99px; overflow: hidden; }
-  .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-gold-strong), var(--color-gold)); transition: width var(--dur) var(--ease); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .progress { display: flex; gap: 6px; }
+  .progress :global(i) { flex: 1; height: 5px; border-radius: 99px; background: var(--color-border); transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .progress :global(i.on) { background: linear-gradient(90deg, var(--color-gold-strong), var(--color-gold)); box-shadow: 0 0 10px color-mix(in srgb, var(--color-gold) 45%, transparent); }
 
   h1 { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); line-height: 1.25; letter-spacing: -0.005em; }
   h1[tabindex='-1']:focus { outline: none; }
@@ -249,8 +251,13 @@ const total = questions.length + 1; // data-step do contato
   questionKeys.forEach((key, i) => {
     const label = stepEl(key).querySelector<HTMLElement>('[data-progress]');
     if (label) label.textContent = `Pergunta ${i + 1} de ${questionKeys.length}`;
-    const bar = stepEl(key).querySelector<HTMLElement>('.progress span');
-    if (bar) bar.style.width = `${((i + 1) / (questionKeys.length + 1)) * 100}%`;
+    const bar = stepEl(key).querySelector<HTMLElement>('.progress');
+    if (bar) bar.dataset.on = String(i + 1);
+  });
+  // Uma barra por pergunta; acende até a pergunta atual (no contato, todas).
+  form.querySelectorAll<HTMLElement>('.progress').forEach((bar) => {
+    const on = bar.dataset.on === 'all' ? questionKeys.length : Number(bar.dataset.on);
+    bar.innerHTML = questionKeys.map((_, j) => `<i${j < on ? ' class="on"' : ''}></i>`).join('');
   });
   document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => (el.textContent = String(questionKeys.length)));
 
