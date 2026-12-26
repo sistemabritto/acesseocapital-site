@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/simule",
+      "destination": "https://quiz.acesseocapital.com.br/estrategia",
+      "permanent": false
+    },
+    {
+      "source": "/horarios",
+      "destination": "/agendar?utm_source=whatsapp&utm_medium=resposta&utm_campaign=quiz",
+      "permanent": false
+    },
+    {
       "source": "/agenda",
       "destination": "/agendar?utm_source=whatsapp&utm_medium=resposta&utm_campaign=black_porto",
       "permanent": false
