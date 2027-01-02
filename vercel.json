@@ -12,8 +12,18 @@
       "permanent": false
     },
     {
+      "source": "/sessao",
+      "destination": "https://crm.acesseocapital.com.br/link/sessao",
+      "permanent": false
+    },
+    {
+      "source": "/conversa",
+      "destination": "https://crm.acesseocapital.com.br/link/conversa",
+      "permanent": false
+    },
+    {
       "source": "/agenda",
-      "destination": "/agendar?utm_source=whatsapp&utm_medium=resposta&utm_campaign=black_porto",
+      "destination": "https://crm.acesseocapital.com.br/link/agenda",
       "permanent": false
     }
   ],
